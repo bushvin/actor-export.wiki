@@ -57,8 +57,8 @@ export { mapper };
 
 ```JavaScript
 // import the relevant modules and objects
-import { scribeProvider } from 'https://foundry.elaba.net/modules/actor-export/scripts/lib/providers/ScribeProvider.js';
-import { PF2eHelper } from 'https://foundry.elaba.net/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
+import { scribeProvider } from 'https://<hostname of your instance>/modules/actor-export/scripts/lib/providers/ScribeProvider.js';
+import { PF2eHelper } from 'https://<hostname of your instance>/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
 
 // Create the Provider object
 const mapper = new scribeProvider(actor);
