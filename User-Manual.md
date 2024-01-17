@@ -3,6 +3,10 @@
 - **provider** A provider is a module which allows you to export/download the actor as a specific filetype. Each provider will list the filetype it will export as. Each provider can have multiple options to export your character as. Only *Gamemasters* can select which providers are available and which are not.
 - **provider files** Provider files are the possible options you can choose as a *Gamemaster* or *Player* to export as
 
+## Installation
+
+Please refer to the [Module Management](https://foundryvtt.com/article/modules/) page on how to install, and enable modules.
+
 ## Gamemaster
 
 This section is only relevant to Foundry VTT Gamemasters
