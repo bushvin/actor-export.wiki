@@ -12,7 +12,7 @@ This section is only relevant to Foundry VTT Gamemasters
 As a Gamemaster you need to select which **providers** you wish to enable for your players.
 
 | :warning: | Only **providers** matching the provider requirements will be listed, to avoid possible issues with using **providers** for game systems for which they were not designed. |
-|---|---|
+|---|:---|
 
 1. Click on the ***Game Settings*** icon in the ***Sidebar*** ([Foundry VTT UI](https://foundryvtt.com/article/tutorial/))
 2. Select ***Actor export*** from the ***Configure Game Settings*** dialog
