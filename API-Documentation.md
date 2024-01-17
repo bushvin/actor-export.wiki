@@ -1,1 +1,1 @@
-[scripts/lib/SemVer.js](SemVer.js.md)
+[scripts/lib/SemVer.js](SemVer.js)
