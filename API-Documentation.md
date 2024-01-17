@@ -1,3 +1,5 @@
+This is a list of classes written for this module
+
 ## Generic
 
 [scripts/lib/SemVer.js](SemVer.js)
@@ -7,3 +9,11 @@
 [scripts/lib/helpers/GenericHelper.js](GenericHelper.js)
 
 [scripts/lib/helpers/PF2eHelper.js](PF2eHelper.js)
+
+## Providers
+
+[scripts/lib/providers/BaseProvider.js](BaseProvider.js)
+
+[scripts/lib/providers/PDFProvider.js](PDFProvider.js)
+
+[scripts/lib/providers/ScribeProvider.js](ScribeProvider.js)
