@@ -50,6 +50,10 @@ As a player you only have the option to export your actor/character. If you feel
 
    ![Select Provider Files](assets/player-export-actor.png "Select Provider Files")
 
+    Alternatively, if your Gamemaster enabled a **Custom Provider**, you should have an additional **provider** listed, which you *MUST* select at each time you want to use it.
+
+    ![Select Provider Files](assets/player-export-actor-custom.png "Select Provider Files")
+
 4. Click the ***Download*** button to download all selected options (files) you have selected.
 
    The dialog will not automatically close, offering you the opportunity to export your actor/character with a different set of options/files.
