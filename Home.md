@@ -6,7 +6,11 @@ Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
 
 [User Manual](./User-Manual)
 
-**Development Guides**
 
-- [Custom Providers](./Custom-Providers)
-- [API Documentation](./API-Documentation)
+
+Development Guides
+---
+
+[Custom Providers](./Custom-Providers)
+
+[API Documentation](./API-Documentation)
