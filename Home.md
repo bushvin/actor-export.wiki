@@ -2,14 +2,9 @@ Welcome to the actor-export module for [Foundry Virtual Tabletop (FVTT)](https:/
 
 Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
 
-# User Manual
+[User Manual](User-Manual.md)
 
-tbd
+**Development Guides**
 
-# Custom Providers
-
-[Custom Providers](./Custom-Providers)
-
-# Development Guides
-
-[API Documentation](./API-Documentation)
+- [Custom Providers](./Custom-Providers)
+- [API Documentation](./API-Documentation)
