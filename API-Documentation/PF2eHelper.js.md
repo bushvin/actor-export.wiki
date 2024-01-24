@@ -13,6 +13,8 @@ PF2eHelper module
             * [.scribeActivityGlyphs](#module_PF2eHelper.pf2eHelper+scribeActivityGlyphs)
         * _static_
             * [.abbreviateSource(value)](#module_PF2eHelper.pf2eHelper.abbreviateSource) ⇒ <code>string</code>
+            * [.strikeDamage(strike, actor)](#module_PF2eHelper.pf2eHelper.strikeDamage) ⇒ <code>string</code>
+            * [.damageFormula(strike, actor)](#module_PF2eHelper.pf2eHelper.damageFormula) ⇒ <code>string</code>
             * [.formatActivity(actionType, activity, symbols)](#module_PF2eHelper.pf2eHelper.formatActivity) ⇒ <code>string</code>
             * [.formatAttributeBoosts(attributes)](#module_PF2eHelper.pf2eHelper.formatAttributeBoosts) ⇒ <code>string</code>
             * [.formatRunes(runes)](#module_PF2eHelper.pf2eHelper.formatRunes) ⇒ <code>string</code>
@@ -35,6 +37,8 @@ PF2eHelper module
         * [.scribeActivityGlyphs](#module_PF2eHelper.pf2eHelper+scribeActivityGlyphs)
     * _static_
         * [.abbreviateSource(value)](#module_PF2eHelper.pf2eHelper.abbreviateSource) ⇒ <code>string</code>
+        * [.strikeDamage(strike, actor)](#module_PF2eHelper.pf2eHelper.strikeDamage) ⇒ <code>string</code>
+        * [.damageFormula(strike, actor)](#module_PF2eHelper.pf2eHelper.damageFormula) ⇒ <code>string</code>
         * [.formatActivity(actionType, activity, symbols)](#module_PF2eHelper.pf2eHelper.formatActivity) ⇒ <code>string</code>
         * [.formatAttributeBoosts(attributes)](#module_PF2eHelper.pf2eHelper.formatAttributeBoosts) ⇒ <code>string</code>
         * [.formatRunes(runes)](#module_PF2eHelper.pf2eHelper.formatRunes) ⇒ <code>string</code>
@@ -70,6 +74,30 @@ Abbreviate the names of the sourcebooks a resource is from.
 | Param | Type | Description |
 | --- | --- | --- |
 | value | <code>string</code> | Source name |
+
+<a name="module_PF2eHelper.pf2eHelper.strikeDamage"></a>
+
+#### pf2eHelper.strikeDamage(strike, actor) ⇒ <code>string</code>
+simple function to generate the damage of a strike
+
+**Kind**: static method of [<code>pf2eHelper</code>](#module_PF2eHelper.pf2eHelper)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| strike | <code>Object</code> | the strike object as found in actor.system.actions |
+| actor | <code>Object</code> | the actor object to check for additional feats like weapon specialization |
+
+<a name="module_PF2eHelper.pf2eHelper.damageFormula"></a>
+
+#### pf2eHelper.damageFormula(strike, actor) ⇒ <code>string</code>
+simple function to generate the damage formula of a strike
+
+**Kind**: static method of [<code>pf2eHelper</code>](#module_PF2eHelper.pf2eHelper)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| strike | <code>Object</code> | the strike object as found in actor.system.actions |
+| actor | <code>Object</code> | the actor object to check for additional feats like weapon specialization |
 
 <a name="module_PF2eHelper.pf2eHelper.formatActivity"></a>
 

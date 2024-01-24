@@ -9,7 +9,7 @@ BaseProvider module
 * [BaseProvider](#module_BaseProvider)
     * [.baseProvider](#module_BaseProvider.baseProvider)
         * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
-        * [.download(sourceFileURI, destinationFileName)](#module_BaseProvider.baseProvider+download)
+        * [.download(sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
         * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise</code>
         * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
 
@@ -22,7 +22,7 @@ The base Provider class with required basic functionality for all providers
 
 * [.baseProvider](#module_BaseProvider.baseProvider)
     * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
-    * [.download(sourceFileURI, destinationFileName)](#module_BaseProvider.baseProvider+download)
+    * [.download(sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
     * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise</code>
     * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
 
@@ -36,7 +36,7 @@ The base Provider class with required basic functionality for all providers
 
 <a name="module_BaseProvider.baseProvider+download"></a>
 
-#### baseProvider.download(sourceFileURI, destinationFileName)
+#### baseProvider.download(sourceFileURI, destinationFileName, execPost)
 The default function to download whatever provider is used
 This is here to not fail when the provider definition doesn't have it.
 
@@ -46,6 +46,7 @@ This is here to not fail when the provider definition doesn't have it.
 | --- | --- |
 | sourceFileURI | the URI of the file to use |
 | destinationFileName | the name of the file to be saved |
+| execPost | the function to be executed after execution |
 
 <a name="module_BaseProvider.baseProvider+loadImage"></a>
 

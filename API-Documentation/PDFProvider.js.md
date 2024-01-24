@@ -9,7 +9,7 @@ PDFProvider module
 * [PDFProvider](#module_PDFProvider)
     * [.pdfProvider](#module_PDFProvider.pdfProvider) ⇐ <code>baseProvider</code>
         * [new exports.pdfProvider(actor)](#new_module_PDFProvider.pdfProvider_new)
-        * [.download(sourceFileURI, destinationFileName)](#module_PDFProvider.pdfProvider+download)
+        * [.download(sourceFileURI, destinationFileName, execPost)](#module_PDFProvider.pdfProvider+download)
         * [.embedImage(pdf, imageData)](#module_PDFProvider.pdfProvider+embedImage)
         * [.field(file, name, value, options)](#module_PDFProvider.pdfProvider+field)
         * [.fieldExists(file, name)](#module_PDFProvider.pdfProvider+fieldExists) ⇒ <code>boolean</code>
@@ -30,7 +30,7 @@ A class to manipulate PDF files. Fills out forms and adds images.
 
 * [.pdfProvider](#module_PDFProvider.pdfProvider) ⇐ <code>baseProvider</code>
     * [new exports.pdfProvider(actor)](#new_module_PDFProvider.pdfProvider_new)
-    * [.download(sourceFileURI, destinationFileName)](#module_PDFProvider.pdfProvider+download)
+    * [.download(sourceFileURI, destinationFileName, execPost)](#module_PDFProvider.pdfProvider+download)
     * [.embedImage(pdf, imageData)](#module_PDFProvider.pdfProvider+embedImage)
     * [.field(file, name, value, options)](#module_PDFProvider.pdfProvider+field)
     * [.fieldExists(file, name)](#module_PDFProvider.pdfProvider+fieldExists) ⇒ <code>boolean</code>
@@ -50,7 +50,7 @@ A class to manipulate PDF files. Fills out forms and adds images.
 
 <a name="module_PDFProvider.pdfProvider+download"></a>
 
-#### pdfProvider.download(sourceFileURI, destinationFileName)
+#### pdfProvider.download(sourceFileURI, destinationFileName, execPost)
 Generate the PDF and download it
 
 **Kind**: instance method of [<code>pdfProvider</code>](#module_PDFProvider.pdfProvider)  
@@ -59,6 +59,7 @@ Generate the PDF and download it
 | --- | --- |
 | sourceFileURI | the URI of the file to use |
 | destinationFileName | the name of the file to be saved |
+| execPost | the function to be executed after execution |
 
 <a name="module_PDFProvider.pdfProvider+embedImage"></a>
 
