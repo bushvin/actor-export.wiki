@@ -81,13 +81,13 @@ actor.items
     .filter((i) => i.type === 'spell')
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
     .forEach((el) => {
-    const activity = PF2eHelper.formatSpellCastingTime(el.system.time.value, PF2eHelper.scribeActivityGlyphs);
+    const activity = pf2eHelper.formatSpellCastingTime(el.system.time.value, pf2eHelper.scribeActivityGlyphs);
     let defense = '';
     if (el.system.defense?.passive !== undefined) {
         defense = el.system.defense.passive.statistic;
     } else if (el.system.defense?.save !== undefined) {
         defense =
-            (el.system.defense.save.basic ? 'Basic ' : '') + PF2eHelper.capitalize(el.system.defense.save.statistic);
+            (el.system.defense.save.basic ? 'Basic ' : '') + pf2eHelper.capitalize(el.system.defense.save.statistic);
     }
     const spellType = el.isCantrip ? 'Cantrip' : el.isFocusSpell ? 'Focus' : 'Spell';
     const rank = `${spellType} ${el.rank}`;
