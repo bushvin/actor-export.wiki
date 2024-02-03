@@ -19,8 +19,6 @@ ScribeProvider module
             * [new scribeBase(item)](#new_module_ScribeProvider..scribeBase_new)
             * [._cleanup](#module_ScribeProvider..scribeBase+_cleanup) ⇒ <code>string</code>
             * [._parse_description](#module_ScribeProvider..scribeBase+_parse_description) ⇒ <code>string</code>
-            * [._strip_html_element](#module_ScribeProvider..scribeBase+_strip_html_element) ⇒ <code>string</code>
-            * [._strip_nested_html_element](#module_ScribeProvider..scribeBase+_strip_nested_html_element) ⇒ <code>string</code>
             * [._label(label, level)](#module_ScribeProvider..scribeBase+_label) ⇒ <code>string</code>
         * [~scribeItemEntry](#module_ScribeProvider..scribeItemEntry) ⇐ <code>scribeBase</code>
             * [new scribeItemEntry(item, label_level)](#new_module_ScribeProvider..scribeItemEntry_new)
@@ -149,8 +147,6 @@ The base class to format scribe markdown
     * [new scribeBase(item)](#new_module_ScribeProvider..scribeBase_new)
     * [._cleanup](#module_ScribeProvider..scribeBase+_cleanup) ⇒ <code>string</code>
     * [._parse_description](#module_ScribeProvider..scribeBase+_parse_description) ⇒ <code>string</code>
-    * [._strip_html_element](#module_ScribeProvider..scribeBase+_strip_html_element) ⇒ <code>string</code>
-    * [._strip_nested_html_element](#module_ScribeProvider..scribeBase+_strip_nested_html_element) ⇒ <code>string</code>
     * [._label(label, level)](#module_ScribeProvider..scribeBase+_label) ⇒ <code>string</code>
 
 <a name="new_module_ScribeProvider..scribeBase_new"></a>
@@ -185,37 +181,6 @@ Format given text to replace Foundry commands and HTML with markdown counterpart
 | --- | --- | --- |
 | value | <code>string</code> | the text to be parsed |
 | buff_heading | <code>number</code> | buff headings with this many |
-
-<a name="module_ScribeProvider..scribeBase+_strip_html_element"></a>
-
-#### scribeBase.\_strip\_html\_element ⇒ <code>string</code>
-Strip the given HTML element from a text
-
-**Kind**: instance property of [<code>scribeBase</code>](#module_ScribeProvider..scribeBase)  
-**Returns**: <code>string</code> - the parsed string  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| element | <code>string</code> | The element to replace/remove |
-| value | <code>string</code> | The text to be parsed |
-| pre_replace | <code>string</code> | what to add before the replaced element |
-| post_replace | <code>string</code> | what to add after the replaced element |
-
-<a name="module_ScribeProvider..scribeBase+_strip_nested_html_element"></a>
-
-#### scribeBase.\_strip\_nested\_html\_element ⇒ <code>string</code>
-Strip the given HTML element from a parent HTML tag
-
-**Kind**: instance property of [<code>scribeBase</code>](#module_ScribeProvider..scribeBase)  
-**Returns**: <code>string</code> - the parsed string  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| parent | <code>string</code> | The parent element to look for |
-| element | <code>string</code> | The element to replace/remove |
-| value | <code>string</code> | The text to be parsed |
-| pre_replace | <code>string</code> | what to add before the replaced element |
-| post_replace | <code>string</code> | what to add after the replaced element |
 
 <a name="module_ScribeProvider..scribeBase+_label"></a>
 

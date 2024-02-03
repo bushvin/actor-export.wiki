@@ -85,8 +85,9 @@ text for text fields, booleans for checkboxes
 | --- | --- | --- |
 | file | <code>string</code> | the pdf filename to apply the image to ('all' means all PDFs) |
 | name | <code>string</code> | The name of the field to reference |
-| value | <code>string</code> \| <code>boolean</code> | The value to be applied to the field |
-| options | <code>Object</code> | Additional data about the field |
+| value | <code>string</code> \| <code>boolean</code> | The value to be applied to the field (can be a Promise object as well) |
+| options | <code>Object</code> | Optional data, functions for the field |
+| options.parseValue | <code>function</code> | function to parse the value after resolving the value Promise |
 
 <a name="module_PDFProvider.pdfProvider+fieldExists"></a>
 
