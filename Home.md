@@ -6,10 +6,15 @@ Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
 
 [User Manual](./User-Manual)
 
+## Providers
 
+[providerList]: # (start)
+  
+[pf2e-remaster](./pf2e-remaster)
+  
+[providerList]: # (end)
 
-Development Guides
----
+## Development Guides
 
 [Custom Providers](./Custom-Providers)
 
