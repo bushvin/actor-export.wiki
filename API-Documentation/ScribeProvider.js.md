@@ -11,7 +11,7 @@ ScribeProvider module
         * [.scribeProvider](#module_ScribeProvider.scribeProvider)
             * [new exports.scribeProvider(actor)](#new_module_ScribeProvider.scribeProvider_new)
             * [.class](#module_ScribeProvider.scribeProvider+class)
-            * [.download(sourceFileURI, destinationFileName)](#module_ScribeProvider.scribeProvider+download)
+            * [.download(sourceFileURI, destinationFileName, execPost)](#module_ScribeProvider.scribeProvider+download)
             * [.getScribeData(scribeOption)](#module_ScribeProvider.scribeProvider+getScribeData) ⇒ <code>string</code>
             * [.scribe(scribeOption, scribeData)](#module_ScribeProvider.scribeProvider+scribe)
     * _inner_
@@ -82,7 +82,7 @@ A class to generate scribe formatted files.
 * [.scribeProvider](#module_ScribeProvider.scribeProvider)
     * [new exports.scribeProvider(actor)](#new_module_ScribeProvider.scribeProvider_new)
     * [.class](#module_ScribeProvider.scribeProvider+class)
-    * [.download(sourceFileURI, destinationFileName)](#module_ScribeProvider.scribeProvider+download)
+    * [.download(sourceFileURI, destinationFileName, execPost)](#module_ScribeProvider.scribeProvider+download)
     * [.getScribeData(scribeOption)](#module_ScribeProvider.scribeProvider+getScribeData) ⇒ <code>string</code>
     * [.scribe(scribeOption, scribeData)](#module_ScribeProvider.scribeProvider+scribe)
 
@@ -102,7 +102,7 @@ all scribe classes available to use to format resources
 **Kind**: instance property of [<code>scribeProvider</code>](#module_ScribeProvider.scribeProvider)  
 <a name="module_ScribeProvider.scribeProvider+download"></a>
 
-#### scribeProvider.download(sourceFileURI, destinationFileName)
+#### scribeProvider.download(sourceFileURI, destinationFileName, execPost)
 Download the formatted scribe files
 
 **Kind**: instance method of [<code>scribeProvider</code>](#module_ScribeProvider.scribeProvider)  
@@ -111,6 +111,7 @@ Download the formatted scribe files
 | --- | --- |
 | sourceFileURI | the URI of the file to use |
 | destinationFileName | the name of the file to be saved |
+| execPost | the function to be executed after execution |
 
 <a name="module_ScribeProvider.scribeProvider+getScribeData"></a>
 
