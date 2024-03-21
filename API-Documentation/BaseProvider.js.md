@@ -9,9 +9,10 @@ BaseProvider module
 * [BaseProvider](#module_BaseProvider)
     * [.baseProvider](#module_BaseProvider.baseProvider)
         * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
-        * [.download(sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
-        * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise</code>
+        * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
+        * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
         * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
+        * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
 
 <a name="module_BaseProvider.baseProvider"></a>
 
@@ -22,9 +23,10 @@ The base Provider class with required basic functionality for all providers
 
 * [.baseProvider](#module_BaseProvider.baseProvider)
     * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
-    * [.download(sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
-    * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise</code>
+    * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
+    * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
     * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
+    * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
 
 <a name="new_module_BaseProvider.baseProvider_new"></a>
 
@@ -36,7 +38,7 @@ The base Provider class with required basic functionality for all providers
 
 <a name="module_BaseProvider.baseProvider+download"></a>
 
-#### baseProvider.download(sourceFileURI, destinationFileName, execPost)
+#### baseProvider.download(providerPath, sourceFileURI, destinationFileName, execPost)
 The default function to download whatever provider is used
 This is here to not fail when the provider definition doesn't have it.
 
@@ -44,33 +46,51 @@ This is here to not fail when the provider definition doesn't have it.
 
 | Param | Description |
 | --- | --- |
-| sourceFileURI | the URI of the file to use |
+| providerPath | the URI of the provider |
+| sourceFileURI | the URI of the file to use, relative to the providerPath |
 | destinationFileName | the name of the file to be saved |
 | execPost | the function to be executed after execution |
 
 <a name="module_BaseProvider.baseProvider+loadImage"></a>
 
-#### baseProvider.loadImage(src) ⇒ <code>Promise</code>
+#### baseProvider.loadImage(src) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
 A function to fetch an image and return an image object promise
 
 **Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
-**Returns**: <code>Promise</code> - the image promise  
+**Returns**: <code>Promise.&lt;HTMLImageElement&gt;</code> - - A promise that resolves with the loaded image.  
+**Throws**:
+
+- <code>Error</code> - Throws an error if the image fails to load.
+
 
 | Param | Type | Description |
 | --- | --- | --- |
-| src | <code>string</code> | The URL to the image to be used |
+| src | <code>string</code> | The URL to the image to be used. |
 
 <a name="module_BaseProvider.baseProvider+notify"></a>
 
 #### baseProvider.notify(severity, message, options)
-Notifier to display messages while parsing data. Will use the Foundry VTT notifier by default
-But falls back on `console` if ui.notifications is not (yet) available
+Notifier to display messages while parsing data.
+Will use the Foundry VTT notifier by default but falls back on `console` if ui.notifications is not available.
 
 **Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| severity | <code>string</code> | the severity of the message debug, error, warning or info |
-| message | <code>string</code> | what to show |
-| options | <code>Object</code> | additional options for ui.notifications. |
+| severity | <code>string</code> | The severity of the message (debug, error, warning, info). |
+| message | <code>string</code> | The message to display. |
+| options | <code>Object</code> | Additional options for ui.notifications. |
+
+<a name="module_BaseProvider.baseProvider+cleanFoundryMarkup"></a>
+
+#### baseProvider.cleanFoundryMarkup(value, helper) ⇒ <code>string</code>
+Cleanup Foundry Markup entries
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
+**Returns**: <code>string</code> - Returns the cleaned string  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| value | <code>string</code> | the string to be cleaned |
+| helper | <code>object</code> | the helper object to use to clean up the value |
 

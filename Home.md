@@ -6,6 +6,8 @@ Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
 
 [User Manual](./User-Manual)
 
+[Acknowledgements](./Acknowledgements)
+
 ## Providers
 
 [providerList]: # (start)
