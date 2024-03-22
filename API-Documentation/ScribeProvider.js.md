@@ -11,7 +11,9 @@ ScribeProvider module
         * [.scribeProvider](#module_ScribeProvider.scribeProvider)
             * [new exports.scribeProvider(actor)](#new_module_ScribeProvider.scribeProvider_new)
             * [.class](#module_ScribeProvider.scribeProvider+class)
-            * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_ScribeProvider.scribeProvider+download)
+            * [.createFile()](#module_ScribeProvider.scribeProvider+createFile) ⇒ <code>Promise</code>
+            * [.updateFile(sourceFileURI)](#module_ScribeProvider.scribeProvider+updateFile) ⇒ <code>undefined</code>
+            * [.saveFile()](#module_ScribeProvider.scribeProvider+saveFile)
             * [.getScribeData(scribeOption)](#module_ScribeProvider.scribeProvider+getScribeData) ⇒ <code>string</code>
             * [.scribe(scribeOption, scribeData)](#module_ScribeProvider.scribeProvider+scribe)
     * _inner_
@@ -82,7 +84,9 @@ A class to generate scribe formatted files.
 * [.scribeProvider](#module_ScribeProvider.scribeProvider)
     * [new exports.scribeProvider(actor)](#new_module_ScribeProvider.scribeProvider_new)
     * [.class](#module_ScribeProvider.scribeProvider+class)
-    * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_ScribeProvider.scribeProvider+download)
+    * [.createFile()](#module_ScribeProvider.scribeProvider+createFile) ⇒ <code>Promise</code>
+    * [.updateFile(sourceFileURI)](#module_ScribeProvider.scribeProvider+updateFile) ⇒ <code>undefined</code>
+    * [.saveFile()](#module_ScribeProvider.scribeProvider+saveFile)
     * [.getScribeData(scribeOption)](#module_ScribeProvider.scribeProvider+getScribeData) ⇒ <code>string</code>
     * [.scribe(scribeOption, scribeData)](#module_ScribeProvider.scribeProvider+scribe)
 
@@ -100,20 +104,30 @@ A class to generate scribe formatted files.
 all scribe classes available to use to format resources
 
 **Kind**: instance property of [<code>scribeProvider</code>](#module_ScribeProvider.scribeProvider)  
-<a name="module_ScribeProvider.scribeProvider+download"></a>
+<a name="module_ScribeProvider.scribeProvider+createFile"></a>
 
-#### scribeProvider.download(providerPath, sourceFileURI, destinationFileName, execPost)
-Download the formatted scribe files
+#### scribeProvider.createFile() ⇒ <code>Promise</code>
+Create an empty file for scribe
+
+**Kind**: instance method of [<code>scribeProvider</code>](#module_ScribeProvider.scribeProvider)  
+**Returns**: <code>Promise</code> - a dummy promise  
+<a name="module_ScribeProvider.scribeProvider+updateFile"></a>
+
+#### scribeProvider.updateFile(sourceFileURI) ⇒ <code>undefined</code>
+Update the file
 
 **Kind**: instance method of [<code>scribeProvider</code>](#module_ScribeProvider.scribeProvider)  
 
-| Param | Description |
-| --- | --- |
-| providerPath | the URI of the provider |
-| sourceFileURI | the URI of the file to use, relative to the providerPath |
-| destinationFileName | the name of the file to be saved |
-| execPost | the function to be executed after execution |
+| Param | Type | Description |
+| --- | --- | --- |
+| sourceFileURI | <code>string</code> | The full path of the file loaded |
 
+<a name="module_ScribeProvider.scribeProvider+saveFile"></a>
+
+#### scribeProvider.saveFile()
+Save the file
+
+**Kind**: instance method of [<code>scribeProvider</code>](#module_ScribeProvider.scribeProvider)  
 <a name="module_ScribeProvider.scribeProvider+getScribeData"></a>
 
 #### scribeProvider.getScribeData(scribeOption) ⇒ <code>string</code>

@@ -57,8 +57,8 @@ export { mapper };
 
 ```JavaScript
 // import the relevant modules and objects
-import { scribeProvider } from 'https://<hostname of your instance>/modules/actor-export/scripts/lib/providers/ScribeProvider.js';
-import { pf2eHelper } from 'https://<hostname of your instance>/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
+import { scribeProvider } from 'https://foundry.elaba.net/modules/actor-export/scripts/lib/providers/ScribeProvider.js';
+import { pf2eHelper } from 'https://foundry.elaba.net/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
 
 // Create the Provider object
 const mapper = new scribeProvider(actor);
@@ -67,8 +67,8 @@ const mapper = new scribeProvider(actor);
  * overriding destinationFileName and sourceFileURI is REQUIRED!
  * in the case of scribeProvider
  */
-mapper.destinationFileName = 'spellist.scribe';
-mapper.sourceFileURI = 'spellist.scribe';
+mapper.overrideDestinationFileName = 'spellist.scribe';
+mapper.overrideFilePath = 'spellist.scribe';
 
 /* Do the heaving lifing */
 const spells = actor.items
@@ -101,7 +101,7 @@ actor.items
     spellTable.addContentRow([el.name, activity, defense, rank, range, AofE]);
 });
 
-mapper.scribe(mapper.destinationFileName, spellTable.scribify());
+mapper.scribe(mapper.overrideDestinationFileName, spellTable.scribify());
 
 // Export the mapper object
 export { mapper };

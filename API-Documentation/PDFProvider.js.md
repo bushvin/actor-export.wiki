@@ -12,7 +12,6 @@ PDFProvider module
         * [.convertHexColorToRgb(hex)](#module_PDFProvider.pdfProvider+convertHexColorToRgb) ⇒ <code>array</code>
         * [.defaultFont(font, size, lineHeight)](#module_PDFProvider.pdfProvider+defaultFont)
         * [.defaultFontColor(color)](#module_PDFProvider.pdfProvider+defaultFontColor)
-        * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_PDFProvider.pdfProvider+download)
         * [.embedImage(pdf, imageData)](#module_PDFProvider.pdfProvider+embedImage)
         * [.embedFont(pdf, fileName)](#module_PDFProvider.pdfProvider+embedFont) ⇒ <code>CustomFontEmbedder</code>
         * [.embedTextBox(pdf, textBoxData)](#module_PDFProvider.pdfProvider+embedTextBox)
@@ -22,7 +21,7 @@ PDFProvider module
         * [.getFieldValue(file, name, defaultValue)](#module_PDFProvider.pdfProvider+getFieldValue) ⇒ <code>string</code> \| <code>boolean</code>
         * [.getFieldOptions(file, name, optionName)](#module_PDFProvider.pdfProvider+getFieldOptions) ⇒ <code>Object</code> \| <code>string</code> \| <code>boolean</code> \| <code>number</code>
         * [.image(file, page, x, y, path, maxWidth, maxHeight, options)](#module_PDFProvider.pdfProvider+image)
-        * [.parseFile(data, sourceFileURI, destinationFileName)](#module_PDFProvider.pdfProvider+parseFile)
+        * [.updateFile()](#module_PDFProvider.pdfProvider+updateFile)
         * [.parseValue(value, parser)](#module_PDFProvider.pdfProvider+parseValue) ⇒
         * [.textBox(file, page, x, y, width, height, text, options)](#module_PDFProvider.pdfProvider+textBox)
 
@@ -40,7 +39,6 @@ A class to manipulate PDF files. Fills out forms and adds images.
     * [.convertHexColorToRgb(hex)](#module_PDFProvider.pdfProvider+convertHexColorToRgb) ⇒ <code>array</code>
     * [.defaultFont(font, size, lineHeight)](#module_PDFProvider.pdfProvider+defaultFont)
     * [.defaultFontColor(color)](#module_PDFProvider.pdfProvider+defaultFontColor)
-    * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_PDFProvider.pdfProvider+download)
     * [.embedImage(pdf, imageData)](#module_PDFProvider.pdfProvider+embedImage)
     * [.embedFont(pdf, fileName)](#module_PDFProvider.pdfProvider+embedFont) ⇒ <code>CustomFontEmbedder</code>
     * [.embedTextBox(pdf, textBoxData)](#module_PDFProvider.pdfProvider+embedTextBox)
@@ -50,7 +48,7 @@ A class to manipulate PDF files. Fills out forms and adds images.
     * [.getFieldValue(file, name, defaultValue)](#module_PDFProvider.pdfProvider+getFieldValue) ⇒ <code>string</code> \| <code>boolean</code>
     * [.getFieldOptions(file, name, optionName)](#module_PDFProvider.pdfProvider+getFieldOptions) ⇒ <code>Object</code> \| <code>string</code> \| <code>boolean</code> \| <code>number</code>
     * [.image(file, page, x, y, path, maxWidth, maxHeight, options)](#module_PDFProvider.pdfProvider+image)
-    * [.parseFile(data, sourceFileURI, destinationFileName)](#module_PDFProvider.pdfProvider+parseFile)
+    * [.updateFile()](#module_PDFProvider.pdfProvider+updateFile)
     * [.parseValue(value, parser)](#module_PDFProvider.pdfProvider+parseValue) ⇒
     * [.textBox(file, page, x, y, width, height, text, options)](#module_PDFProvider.pdfProvider+textBox)
 
@@ -97,20 +95,6 @@ Set the default font color for text boxes
 | Param | Type | Description |
 | --- | --- | --- |
 | color | <code>string</code> \| <code>rgb</code> | an HTML or fontkit rgb color. |
-
-<a name="module_PDFProvider.pdfProvider+download"></a>
-
-#### pdfProvider.download(providerPath, sourceFileURI, destinationFileName, execPost)
-Generate the PDF and download it
-
-**Kind**: instance method of [<code>pdfProvider</code>](#module_PDFProvider.pdfProvider)  
-
-| Param | Description |
-| --- | --- |
-| providerPath | the URI of the provider |
-| sourceFileURI | the URI of the file to use, relative to the providerPath |
-| destinationFileName | the name of the file to be saved |
-| execPost | the function to be executed after execution |
 
 <a name="module_PDFProvider.pdfProvider+embedImage"></a>
 
@@ -235,19 +219,12 @@ Store image information
 | maxHeight | <code>number</code> | The maximum height of the Image |
 | options | <code>object</code> | Additional options |
 
-<a name="module_PDFProvider.pdfProvider+parseFile"></a>
+<a name="module_PDFProvider.pdfProvider+updateFile"></a>
 
-#### pdfProvider.parseFile(data, sourceFileURI, destinationFileName)
+#### pdfProvider.updateFile()
 Parses the provided filedata, fills out pdf form fields, adds images and saves the blob
 
 **Kind**: instance method of [<code>pdfProvider</code>](#module_PDFProvider.pdfProvider)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| data | <code>fetch</code> | the fetched data |
-| sourceFileURI |  | the URI of the file to use |
-| destinationFileName |  | the name of the file to be saved |
-
 <a name="module_PDFProvider.pdfProvider+parseValue"></a>
 
 #### pdfProvider.parseValue(value, parser) ⇒

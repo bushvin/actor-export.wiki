@@ -9,10 +9,14 @@ BaseProvider module
 * [BaseProvider](#module_BaseProvider)
     * [.baseProvider](#module_BaseProvider.baseProvider)
         * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
-        * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
+        * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
+        * [.createFile()](#module_BaseProvider.baseProvider+createFile) ⇒ <code>Promise</code>
+        * [.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)](#module_BaseProvider.baseProvider+download)
         * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
         * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
-        * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
+        * [.saveFile()](#module_BaseProvider.baseProvider+saveFile)
+        * [.updateFile()](#module_BaseProvider.baseProvider+updateFile)
+        * [.urlExists(url)](#module_BaseProvider.baseProvider+urlExists) ⇒ <code>boolean</code>
 
 <a name="module_BaseProvider.baseProvider"></a>
 
@@ -23,10 +27,14 @@ The base Provider class with required basic functionality for all providers
 
 * [.baseProvider](#module_BaseProvider.baseProvider)
     * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
-    * [.download(providerPath, sourceFileURI, destinationFileName, execPost)](#module_BaseProvider.baseProvider+download)
+    * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
+    * [.createFile()](#module_BaseProvider.baseProvider+createFile) ⇒ <code>Promise</code>
+    * [.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)](#module_BaseProvider.baseProvider+download)
     * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
     * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
-    * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
+    * [.saveFile()](#module_BaseProvider.baseProvider+saveFile)
+    * [.updateFile()](#module_BaseProvider.baseProvider+updateFile)
+    * [.urlExists(url)](#module_BaseProvider.baseProvider+urlExists) ⇒ <code>boolean</code>
 
 <a name="new_module_BaseProvider.baseProvider_new"></a>
 
@@ -36,20 +44,40 @@ The base Provider class with required basic functionality for all providers
 | --- | --- | --- |
 | actor | <code>Object</code> | The Foundry VTT actor object. |
 
+<a name="module_BaseProvider.baseProvider+cleanFoundryMarkup"></a>
+
+#### baseProvider.cleanFoundryMarkup(value, helper) ⇒ <code>string</code>
+Cleanup Foundry Markup entries
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
+**Returns**: <code>string</code> - Returns the cleaned string  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| value | <code>string</code> | the string to be cleaned |
+| helper | <code>object</code> | the helper object to use to clean up the value |
+
+<a name="module_BaseProvider.baseProvider+createFile"></a>
+
+#### baseProvider.createFile() ⇒ <code>Promise</code>
+Create a new file
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
+**Returns**: <code>Promise</code> - must return a promise with the attribute `ok` set to `true` if it is ok.  
 <a name="module_BaseProvider.baseProvider+download"></a>
 
-#### baseProvider.download(providerPath, sourceFileURI, destinationFileName, execPost)
-The default function to download whatever provider is used
+#### baseProvider.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)
+The default function to download whatever provider is used and save it
 This is here to not fail when the provider definition doesn't have it.
 
 **Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
 
-| Param | Description |
-| --- | --- |
-| providerPath | the URI of the provider |
-| sourceFileURI | the URI of the file to use, relative to the providerPath |
-| destinationFileName | the name of the file to be saved |
-| execPost | the function to be executed after execution |
+| Param | Type | Description |
+| --- | --- | --- |
+| providerRootPath | <code>string</code> | the URI of the provider |
+| providerFilePath | <code>string</code> | the URI of the file to use, relative to the providerPath |
+| providerDestinationFileName | <code>string</code> | the name of the file to be saved |
+| postDownloadFunction | <code>function</code> | the function to be executed after execution |
 
 <a name="module_BaseProvider.baseProvider+loadImage"></a>
 
@@ -81,16 +109,27 @@ Will use the Foundry VTT notifier by default but falls back on `console` if ui.n
 | message | <code>string</code> | The message to display. |
 | options | <code>Object</code> | Additional options for ui.notifications. |
 
-<a name="module_BaseProvider.baseProvider+cleanFoundryMarkup"></a>
+<a name="module_BaseProvider.baseProvider+saveFile"></a>
 
-#### baseProvider.cleanFoundryMarkup(value, helper) ⇒ <code>string</code>
-Cleanup Foundry Markup entries
+#### baseProvider.saveFile()
+Save the file
 
 **Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
-**Returns**: <code>string</code> - Returns the cleaned string  
+<a name="module_BaseProvider.baseProvider+updateFile"></a>
+
+#### baseProvider.updateFile()
+Update the file
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
+<a name="module_BaseProvider.baseProvider+urlExists"></a>
+
+#### baseProvider.urlExists(url) ⇒ <code>boolean</code>
+Check if a given URL exists
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
+**Returns**: <code>boolean</code> - whether or not the URL exists  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| value | <code>string</code> | the string to be cleaned |
-| helper | <code>object</code> | the helper object to use to clean up the value |
+| url | <code>string</code> | a correct url |
 
