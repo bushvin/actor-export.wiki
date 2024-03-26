@@ -101,7 +101,7 @@ actor.items
     spellTable.addContentRow([el.name, activity, defense, rank, range, AofE]);
 });
 
-mapper.scribe(mapper.overrideDestinationFileName, spellTable.scribify());
+mapper.scribe(mapper.overrideFilePath, spellTable.scribify());
 
 // Export the mapper object
 export { mapper };

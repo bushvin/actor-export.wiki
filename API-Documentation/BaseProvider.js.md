@@ -9,6 +9,7 @@ BaseProvider module
 * [BaseProvider](#module_BaseProvider)
     * [.baseProvider](#module_BaseProvider.baseProvider)
         * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
+        * [.providerFullFilePath](#module_BaseProvider.baseProvider+providerFullFilePath)
         * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
         * [.createFile()](#module_BaseProvider.baseProvider+createFile) ⇒ <code>Promise</code>
         * [.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)](#module_BaseProvider.baseProvider+download)
@@ -27,6 +28,7 @@ The base Provider class with required basic functionality for all providers
 
 * [.baseProvider](#module_BaseProvider.baseProvider)
     * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
+    * [.providerFullFilePath](#module_BaseProvider.baseProvider+providerFullFilePath)
     * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
     * [.createFile()](#module_BaseProvider.baseProvider+createFile) ⇒ <code>Promise</code>
     * [.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)](#module_BaseProvider.baseProvider+download)
@@ -44,6 +46,12 @@ The base Provider class with required basic functionality for all providers
 | --- | --- | --- |
 | actor | <code>Object</code> | The Foundry VTT actor object. |
 
+<a name="module_BaseProvider.baseProvider+providerFullFilePath"></a>
+
+#### baseProvider.providerFullFilePath
+Get providerFullFilePath
+
+**Kind**: instance property of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
 <a name="module_BaseProvider.baseProvider+cleanFoundryMarkup"></a>
 
 #### baseProvider.cleanFoundryMarkup(value, helper) ⇒ <code>string</code>

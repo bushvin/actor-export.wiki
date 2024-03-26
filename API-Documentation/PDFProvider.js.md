@@ -28,11 +28,16 @@ PDFProvider module
 <a name="module_PDFProvider.pdfProvider"></a>
 
 ### PDFProvider.pdfProvider ⇐ <code>baseProvider</code>
-A class to manipulate PDF files. Fills out forms and adds images.
+A class to manipulate PDF files. Fills out forms created text boxes and adds images.
+
+You should use:
+  - pdfProvider.field to add form field text
+  - pdfProvider.image to add images
+  - pdfProvider.textBox to add text boxes
 
 **Kind**: static class of [<code>PDFProvider</code>](#module_PDFProvider)  
 **Extends**: <code>baseProvider</code>  
-**Requires**: <code>module:pdf-lib</code>  
+**Requires**: <code>module:pdf-lib</code>, <code>module:fontkit</code>  
 
 * [.pdfProvider](#module_PDFProvider.pdfProvider) ⇐ <code>baseProvider</code>
     * [new exports.pdfProvider(actor)](#new_module_PDFProvider.pdfProvider_new)
