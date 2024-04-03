@@ -13,13 +13,13 @@ This provider does not use form fields, and embeds all necessary fonts folly or 
 
 ### Amiri
 
-[![Amiri page 1](provider-documentation/pf2e-remaster/assets/amiri-thumbnail-0.webp "Page 1")](provider-documentation/pf2e-remaster/assets/amiri-0.webp)
-[![Amiri page 2](provider-documentation/pf2e-remaster/assets/amiri-thumbnail-1.webp "Page 2")](provider-documentation/pf2e-remaster/assets/amiri-1.webp)
-[![Amiri page 3](provider-documentation/pf2e-remaster/assets/amiri-thumbnail-2.webp "Page 3")](provider-documentation/pf2e-remaster/assets/amiri-2.webp)
+[![Amiri page 1](provider-documentation/pf2e-remaster-bushvin/assets/amiri-thumbnail-0.webp "Page 1")](provider-documentation/pf2e-remaster-bushvin/assets/amiri-0.webp)
+[![Amiri page 2](provider-documentation/pf2e-remaster-bushvin/assets/amiri-thumbnail-1.webp "Page 2")](provider-documentation/pf2e-remaster-bushvin/assets/amiri-1.webp)
+[![Amiri page 3](provider-documentation/pf2e-remaster-bushvin/assets/amiri-thumbnail-2.webp "Page 3")](provider-documentation/pf2e-remaster-bushvin/assets/amiri-2.webp)
 
 ### Ezren
 
-[![Ezren page 1](provider-documentation/pf2e-remaster/assets/ezren-thumbnail-0.webp "Page 1")](provider-documentation/pf2e-remaster/assets/ezren-0.webp)
-[![Ezren page 2](provider-documentation/pf2e-remaster/assets/ezren-thumbnail-1.webp "Page 2")](provider-documentation/pf2e-remaster/assets/ezren-1.webp)
-[![Ezren page 3](provider-documentation/pf2e-remaster/assets/ezren-thumbnail-2.webp "Page 3")](provider-documentation/pf2e-remaster/assets/ezren-2.webp)
-[![Ezren page 3](provider-documentation/pf2e-remaster/assets/ezren-thumbnail-3.webp "Page 4")](provider-documentation/pf2e-remaster/assets/ezren-3.webp)
+[![Ezren page 1](provider-documentation/pf2e-remaster-bushvin/assets/ezren-thumbnail-0.webp "Page 1")](provider-documentation/pf2e-remaster-bushvin/assets/ezren-0.webp)
+[![Ezren page 2](provider-documentation/pf2e-remaster-bushvin/assets/ezren-thumbnail-1.webp "Page 2")](provider-documentation/pf2e-remaster-bushvin/assets/ezren-1.webp)
+[![Ezren page 3](provider-documentation/pf2e-remaster-bushvin/assets/ezren-thumbnail-2.webp "Page 3")](provider-documentation/pf2e-remaster-bushvin/assets/ezren-2.webp)
+[![Ezren page 3](provider-documentation/pf2e-remaster-bushvin/assets/ezren-thumbnail-3.webp "Page 4")](provider-documentation/pf2e-remaster-bushvin/assets/ezren-3.webp)
