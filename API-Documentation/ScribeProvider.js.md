@@ -8,7 +8,7 @@ ScribeProvider module
 
 * [ScribeProvider](#module_ScribeProvider)
     * _static_
-        * [.scribeProvider](#module_ScribeProvider.scribeProvider)
+        * [.scribeProvider](#module_ScribeProvider.scribeProvider) ⇐ <code>baseProvider</code>
             * [new exports.scribeProvider(actor)](#new_module_ScribeProvider.scribeProvider_new)
             * [.class](#module_ScribeProvider.scribeProvider+class)
             * [.createFile()](#module_ScribeProvider.scribeProvider+createFile) ⇒ <code>Promise</code>
@@ -18,37 +18,38 @@ ScribeProvider module
             * [.scribe(scribeOption, scribeData)](#module_ScribeProvider.scribeProvider+scribe)
     * _inner_
         * [~scribeBase](#module_ScribeProvider..scribeBase)
+            * [new scribeBase()](#new_module_ScribeProvider..scribeBase_new)
             * [.label](#module_ScribeProvider..scribeBase+label) : <code>string</code>
             * [.stripFoundryElements(value)](#module_ScribeProvider..scribeBase+stripFoundryElements) ⇒ <code>string</code>
             * [.stripHTMLtag(value)](#module_ScribeProvider..scribeBase+stripHTMLtag) ⇒ <code>string</code>
-        * [~scribeItem](#module_ScribeProvider..scribeItem)
+        * [~scribeItem](#module_ScribeProvider..scribeItem) ⇐ <code>scribeBase</code>
             * [new scribeItem(name, type, rank, traits, usage, description, labelLevel)](#new_module_ScribeProvider..scribeItem_new)
             * [.usage](#module_ScribeProvider..scribeItem+usage) : <code>string</code>
             * [.description](#module_ScribeProvider..scribeItem+description) : <code>string</code>
             * [.scribify()](#module_ScribeProvider..scribeItem+scribify) ⇒ <code>string</code>
-        * [~scribeHeader](#module_ScribeProvider..scribeHeader)
+        * [~scribeHeader](#module_ScribeProvider..scribeHeader) ⇐ <code>scribeBase</code>
             * [new scribeHeader(level, title)](#new_module_ScribeProvider..scribeHeader_new)
             * [.scribify()](#module_ScribeProvider..scribeHeader+scribify) ⇒ <code>string</code>
-        * [~scribeCharacterStrike](#module_ScribeProvider..scribeCharacterStrike)
+        * [~scribeCharacterStrike](#module_ScribeProvider..scribeCharacterStrike) ⇐ <code>scribeBase</code>
             * [new scribeCharacterStrike(strike)](#new_module_ScribeProvider..scribeCharacterStrike_new)
             * [.scribify()](#module_ScribeProvider..scribeCharacterStrike+scribify) ⇒ <code>string</code>
-        * [~scribeCharacterActivity](#module_ScribeProvider..scribeCharacterActivity)
+        * [~scribeCharacterActivity](#module_ScribeProvider..scribeCharacterActivity) ⇐ <code>scribeBase</code>
             * [new scribeCharacterActivity(activity)](#new_module_ScribeProvider..scribeCharacterActivity_new)
             * [.description](#module_ScribeProvider..scribeCharacterActivity+description)
             * [.scribify()](#module_ScribeProvider..scribeCharacterActivity+scribify) ⇒ <code>string</code>
-        * [~scribeCharacterFeat](#module_ScribeProvider..scribeCharacterFeat)
+        * [~scribeCharacterFeat](#module_ScribeProvider..scribeCharacterFeat) ⇐ <code>scribeItem</code>
             * [new scribeCharacterFeat(feat, labelLevel)](#new_module_ScribeProvider..scribeCharacterFeat_new)
             * [.scribify()](#module_ScribeProvider..scribeCharacterFeat+scribify) ⇒ <code>string</code>
-        * [~scribeCharacterSpell](#module_ScribeProvider..scribeCharacterSpell)
+        * [~scribeCharacterSpell](#module_ScribeProvider..scribeCharacterSpell) ⇐ <code>scribeItem</code>
             * [new scribeCharacterSpell(spell, labelLevel)](#new_module_ScribeProvider..scribeCharacterSpell_new)
             * [.scribify()](#module_ScribeProvider..scribeCharacterSpell+scribify) ⇒ <code>string</code>
-        * [~scribeCharacterFormula](#module_ScribeProvider..scribeCharacterFormula)
+        * [~scribeCharacterFormula](#module_ScribeProvider..scribeCharacterFormula) ⇐ <code>scribeItem</code>
             * [new scribeCharacterFormula(formula, labelLevel)](#new_module_ScribeProvider..scribeCharacterFormula_new)
             * [.scribify()](#module_ScribeProvider..scribeCharacterFormula+scribify) ⇒ <code>string</code>
-        * [~scribeCharacterRitual](#module_ScribeProvider..scribeCharacterRitual)
+        * [~scribeCharacterRitual](#module_ScribeProvider..scribeCharacterRitual) ⇐ <code>scribeItem</code>
             * [new scribeCharacterRitual(formula, labelLevel)](#new_module_ScribeProvider..scribeCharacterRitual_new)
             * [.scribify()](#module_ScribeProvider..scribeCharacterRitual+scribify) ⇒ <code>string</code>
-        * [~scribeCreature](#module_ScribeProvider..scribeCreature)
+        * [~scribeCreature](#module_ScribeProvider..scribeCreature) ⇐ <code>scribeItem</code>
             * [new scribeCreature(creature, labelLevel)](#new_module_ScribeProvider..scribeCreature_new)
             * [.senses()](#module_ScribeProvider..scribeCreature+senses) ⇒ <code>array</code>
             * [.languages()](#module_ScribeProvider..scribeCreature+languages) ⇒ <code>array</code>
@@ -64,7 +65,12 @@ ScribeProvider module
             * [.ranged()](#module_ScribeProvider..scribeCreature+ranged) ⇒ <code>array</code>
             * [.spells()](#module_ScribeProvider..scribeCreature+spells) ⇒ <code>array</code>
             * [.scribify()](#module_ScribeProvider..scribeCreature+scribify) ⇒ <code>string</code>
-        * [~scribeText](#module_ScribeProvider..scribeText)
+        * [~scribeHead](#module_ScribeProvider..scribeHead) ⇐ <code>scribeBase</code>
+            * [new scribeHead(title, text, labelLevel)](#new_module_ScribeProvider..scribeHead_new)
+            * [.title](#module_ScribeProvider..scribeHead+title) : <code>string</code>
+            * [.text](#module_ScribeProvider..scribeHead+text) : <code>string</code>
+            * [.scribify()](#module_ScribeProvider..scribeHead+scribify) ⇒ <code>string</code>
+        * [~scribeText](#module_ScribeProvider..scribeText) ⇐ <code>scribeBase</code>
             * [new scribeText(text)](#new_module_ScribeProvider..scribeText_new)
             * [.text](#module_ScribeProvider..scribeText+text) : <code>string</code>
             * [.scribify()](#module_ScribeProvider..scribeText+scribify) ⇒ <code>string</code>
@@ -73,15 +79,24 @@ ScribeProvider module
             * [.addContentRow(row)](#module_ScribeProvider..scribeTable+addContentRow)
             * [.scribify()](#module_ScribeProvider..scribeTable+scribify) ⇒ <code>string</code>
             * [.setHeaderRow(row)](#module_ScribeProvider..scribeTable+setHeaderRow)
+        * [~scribeTitle](#module_ScribeProvider..scribeTitle) ⇐ <code>scribeBase</code>
+            * [new scribeTitle(text)](#new_module_ScribeProvider..scribeTitle_new)
+            * [.text](#module_ScribeProvider..scribeTitle+text) : <code>string</code>
+            * [.scribify()](#module_ScribeProvider..scribeTitle+scribify) ⇒ <code>string</code>
+        * [~scribeWatermark](#module_ScribeProvider..scribeWatermark) ⇐ <code>scribeBase</code>
+            * [new scribeWatermark(text)](#new_module_ScribeProvider..scribeWatermark_new)
+            * [.text](#module_ScribeProvider..scribeWatermark+text) : <code>string</code>
+            * [.scribify()](#module_ScribeProvider..scribeWatermark+scribify) ⇒ <code>string</code>
 
 <a name="module_ScribeProvider.scribeProvider"></a>
 
-### ScribeProvider.scribeProvider
+### ScribeProvider.scribeProvider ⇐ <code>baseProvider</code>
 A class to generate scribe formatted files.
 
 **Kind**: static class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>baseProvider</code>  
 
-* [.scribeProvider](#module_ScribeProvider.scribeProvider)
+* [.scribeProvider](#module_ScribeProvider.scribeProvider) ⇐ <code>baseProvider</code>
     * [new exports.scribeProvider(actor)](#new_module_ScribeProvider.scribeProvider_new)
     * [.class](#module_ScribeProvider.scribeProvider+class)
     * [.createFile()](#module_ScribeProvider.scribeProvider+createFile) ⇒ <code>Promise</code>
@@ -155,9 +170,15 @@ The base class for all scribe related classes
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
 
 * [~scribeBase](#module_ScribeProvider..scribeBase)
+    * [new scribeBase()](#new_module_ScribeProvider..scribeBase_new)
     * [.label](#module_ScribeProvider..scribeBase+label) : <code>string</code>
     * [.stripFoundryElements(value)](#module_ScribeProvider..scribeBase+stripFoundryElements) ⇒ <code>string</code>
     * [.stripHTMLtag(value)](#module_ScribeProvider..scribeBase+stripHTMLtag) ⇒ <code>string</code>
+
+<a name="new_module_ScribeProvider..scribeBase_new"></a>
+
+#### new scribeBase()
+This is the base class for all scribe related renderer classes, it provides a couple of shared methods
 
 <a name="module_ScribeProvider..scribeBase+label"></a>
 
@@ -189,12 +210,13 @@ Strip HTML elements
 
 <a name="module_ScribeProvider..scribeItem"></a>
 
-### ScribeProvider~scribeItem
+### ScribeProvider~scribeItem ⇐ <code>scribeBase</code>
 Scribe Item wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
 
-* [~scribeItem](#module_ScribeProvider..scribeItem)
+* [~scribeItem](#module_ScribeProvider..scribeItem) ⇐ <code>scribeBase</code>
     * [new scribeItem(name, type, rank, traits, usage, description, labelLevel)](#new_module_ScribeProvider..scribeItem_new)
     * [.usage](#module_ScribeProvider..scribeItem+usage) : <code>string</code>
     * [.description](#module_ScribeProvider..scribeItem+description) : <code>string</code>
@@ -203,6 +225,8 @@ Scribe Item wrapper
 <a name="new_module_ScribeProvider..scribeItem_new"></a>
 
 #### new scribeItem(name, type, rank, traits, usage, description, labelLevel)
+This class provides a renderer for the item scribe resource.
+
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -234,12 +258,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeItem</code>](#module_ScribeProvider..scribeItem)  
 <a name="module_ScribeProvider..scribeHeader"></a>
 
-### ScribeProvider~scribeHeader
+### ScribeProvider~scribeHeader ⇐ <code>scribeBase</code>
 scribe Header wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
 
-* [~scribeHeader](#module_ScribeProvider..scribeHeader)
+* [~scribeHeader](#module_ScribeProvider..scribeHeader) ⇐ <code>scribeBase</code>
     * [new scribeHeader(level, title)](#new_module_ScribeProvider..scribeHeader_new)
     * [.scribify()](#module_ScribeProvider..scribeHeader+scribify) ⇒ <code>string</code>
 
@@ -260,12 +285,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeHeader</code>](#module_ScribeProvider..scribeHeader)  
 <a name="module_ScribeProvider..scribeCharacterStrike"></a>
 
-### ScribeProvider~scribeCharacterStrike
+### ScribeProvider~scribeCharacterStrike ⇐ <code>scribeBase</code>
 scribe Character strike wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
 
-* [~scribeCharacterStrike](#module_ScribeProvider..scribeCharacterStrike)
+* [~scribeCharacterStrike](#module_ScribeProvider..scribeCharacterStrike) ⇐ <code>scribeBase</code>
     * [new scribeCharacterStrike(strike)](#new_module_ScribeProvider..scribeCharacterStrike_new)
     * [.scribify()](#module_ScribeProvider..scribeCharacterStrike+scribify) ⇒ <code>string</code>
 
@@ -285,12 +311,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeCharacterStrike</code>](#module_ScribeProvider..scribeCharacterStrike)  
 <a name="module_ScribeProvider..scribeCharacterActivity"></a>
 
-### ScribeProvider~scribeCharacterActivity
+### ScribeProvider~scribeCharacterActivity ⇐ <code>scribeBase</code>
 scribe Character activity wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
 
-* [~scribeCharacterActivity](#module_ScribeProvider..scribeCharacterActivity)
+* [~scribeCharacterActivity](#module_ScribeProvider..scribeCharacterActivity) ⇐ <code>scribeBase</code>
     * [new scribeCharacterActivity(activity)](#new_module_ScribeProvider..scribeCharacterActivity_new)
     * [.description](#module_ScribeProvider..scribeCharacterActivity+description)
     * [.scribify()](#module_ScribeProvider..scribeCharacterActivity+scribify) ⇒ <code>string</code>
@@ -317,12 +344,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeCharacterActivity</code>](#module_ScribeProvider..scribeCharacterActivity)  
 <a name="module_ScribeProvider..scribeCharacterFeat"></a>
 
-### ScribeProvider~scribeCharacterFeat
+### ScribeProvider~scribeCharacterFeat ⇐ <code>scribeItem</code>
 scribe Character feat wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeItem</code>  
 
-* [~scribeCharacterFeat](#module_ScribeProvider..scribeCharacterFeat)
+* [~scribeCharacterFeat](#module_ScribeProvider..scribeCharacterFeat) ⇐ <code>scribeItem</code>
     * [new scribeCharacterFeat(feat, labelLevel)](#new_module_ScribeProvider..scribeCharacterFeat_new)
     * [.scribify()](#module_ScribeProvider..scribeCharacterFeat+scribify) ⇒ <code>string</code>
 
@@ -343,12 +371,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeCharacterFeat</code>](#module_ScribeProvider..scribeCharacterFeat)  
 <a name="module_ScribeProvider..scribeCharacterSpell"></a>
 
-### ScribeProvider~scribeCharacterSpell
+### ScribeProvider~scribeCharacterSpell ⇐ <code>scribeItem</code>
 scribe Character spell wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeItem</code>  
 
-* [~scribeCharacterSpell](#module_ScribeProvider..scribeCharacterSpell)
+* [~scribeCharacterSpell](#module_ScribeProvider..scribeCharacterSpell) ⇐ <code>scribeItem</code>
     * [new scribeCharacterSpell(spell, labelLevel)](#new_module_ScribeProvider..scribeCharacterSpell_new)
     * [.scribify()](#module_ScribeProvider..scribeCharacterSpell+scribify) ⇒ <code>string</code>
 
@@ -369,12 +398,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeCharacterSpell</code>](#module_ScribeProvider..scribeCharacterSpell)  
 <a name="module_ScribeProvider..scribeCharacterFormula"></a>
 
-### ScribeProvider~scribeCharacterFormula
+### ScribeProvider~scribeCharacterFormula ⇐ <code>scribeItem</code>
 scribe Character formula wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeItem</code>  
 
-* [~scribeCharacterFormula](#module_ScribeProvider..scribeCharacterFormula)
+* [~scribeCharacterFormula](#module_ScribeProvider..scribeCharacterFormula) ⇐ <code>scribeItem</code>
     * [new scribeCharacterFormula(formula, labelLevel)](#new_module_ScribeProvider..scribeCharacterFormula_new)
     * [.scribify()](#module_ScribeProvider..scribeCharacterFormula+scribify) ⇒ <code>string</code>
 
@@ -395,12 +425,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeCharacterFormula</code>](#module_ScribeProvider..scribeCharacterFormula)  
 <a name="module_ScribeProvider..scribeCharacterRitual"></a>
 
-### ScribeProvider~scribeCharacterRitual
+### ScribeProvider~scribeCharacterRitual ⇐ <code>scribeItem</code>
 scribe Character ritual wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeItem</code>  
 
-* [~scribeCharacterRitual](#module_ScribeProvider..scribeCharacterRitual)
+* [~scribeCharacterRitual](#module_ScribeProvider..scribeCharacterRitual) ⇐ <code>scribeItem</code>
     * [new scribeCharacterRitual(formula, labelLevel)](#new_module_ScribeProvider..scribeCharacterRitual_new)
     * [.scribify()](#module_ScribeProvider..scribeCharacterRitual+scribify) ⇒ <code>string</code>
 
@@ -421,12 +452,13 @@ Render the scribe object
 **Kind**: instance method of [<code>scribeCharacterRitual</code>](#module_ScribeProvider..scribeCharacterRitual)  
 <a name="module_ScribeProvider..scribeCreature"></a>
 
-### ScribeProvider~scribeCreature
+### ScribeProvider~scribeCreature ⇐ <code>scribeItem</code>
 scribe Creature wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeItem</code>  
 
-* [~scribeCreature](#module_ScribeProvider..scribeCreature)
+* [~scribeCreature](#module_ScribeProvider..scribeCreature) ⇐ <code>scribeItem</code>
     * [new scribeCreature(creature, labelLevel)](#new_module_ScribeProvider..scribeCreature_new)
     * [.senses()](#module_ScribeProvider..scribeCreature+senses) ⇒ <code>array</code>
     * [.languages()](#module_ScribeProvider..scribeCreature+languages) ⇒ <code>array</code>
@@ -536,14 +568,57 @@ Generate spells for the creature
 Render the scribe object
 
 **Kind**: instance method of [<code>scribeCreature</code>](#module_ScribeProvider..scribeCreature)  
+<a name="module_ScribeProvider..scribeHead"></a>
+
+### ScribeProvider~scribeHead ⇐ <code>scribeBase</code>
+scribe Head wrapper
+
+**Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
+
+* [~scribeHead](#module_ScribeProvider..scribeHead) ⇐ <code>scribeBase</code>
+    * [new scribeHead(title, text, labelLevel)](#new_module_ScribeProvider..scribeHead_new)
+    * [.title](#module_ScribeProvider..scribeHead+title) : <code>string</code>
+    * [.text](#module_ScribeProvider..scribeHead+text) : <code>string</code>
+    * [.scribify()](#module_ScribeProvider..scribeHead+scribify) ⇒ <code>string</code>
+
+<a name="new_module_ScribeProvider..scribeHead_new"></a>
+
+#### new scribeHead(title, text, labelLevel)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| title | <code>string</code> | The title of the Heading |
+| text | <code>string</code> | The text to render with the title |
+| labelLevel | <code>number</code> | The label level to associate with the creature, default: 0 |
+
+<a name="module_ScribeProvider..scribeHead+title"></a>
+
+#### scribeHead.title : <code>string</code>
+sanitized title
+
+**Kind**: instance property of [<code>scribeHead</code>](#module_ScribeProvider..scribeHead)  
+<a name="module_ScribeProvider..scribeHead+text"></a>
+
+#### scribeHead.text : <code>string</code>
+sanitized text
+
+**Kind**: instance property of [<code>scribeHead</code>](#module_ScribeProvider..scribeHead)  
+<a name="module_ScribeProvider..scribeHead+scribify"></a>
+
+#### scribeHead.scribify() ⇒ <code>string</code>
+Render the scribe object
+
+**Kind**: instance method of [<code>scribeHead</code>](#module_ScribeProvider..scribeHead)  
 <a name="module_ScribeProvider..scribeText"></a>
 
-### ScribeProvider~scribeText
+### ScribeProvider~scribeText ⇐ <code>scribeBase</code>
 scribe Text wrapper
 
 **Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
 
-* [~scribeText](#module_ScribeProvider..scribeText)
+* [~scribeText](#module_ScribeProvider..scribeText) ⇐ <code>scribeBase</code>
     * [new scribeText(text)](#new_module_ScribeProvider..scribeText_new)
     * [.text](#module_ScribeProvider..scribeText+text) : <code>string</code>
     * [.scribify()](#module_ScribeProvider..scribeText+scribify) ⇒ <code>string</code>
@@ -622,3 +697,69 @@ Set the header row
 | --- | --- | --- |
 | row | <code>array</code> | an array of strings to be used as the header |
 
+<a name="module_ScribeProvider..scribeTitle"></a>
+
+### ScribeProvider~scribeTitle ⇐ <code>scribeBase</code>
+A class to generate a title on each page
+
+**Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
+
+* [~scribeTitle](#module_ScribeProvider..scribeTitle) ⇐ <code>scribeBase</code>
+    * [new scribeTitle(text)](#new_module_ScribeProvider..scribeTitle_new)
+    * [.text](#module_ScribeProvider..scribeTitle+text) : <code>string</code>
+    * [.scribify()](#module_ScribeProvider..scribeTitle+scribify) ⇒ <code>string</code>
+
+<a name="new_module_ScribeProvider..scribeTitle_new"></a>
+
+#### new scribeTitle(text)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| text | <code>string</code> | The text to render |
+
+<a name="module_ScribeProvider..scribeTitle+text"></a>
+
+#### scribeTitle.text : <code>string</code>
+sanitized text
+
+**Kind**: instance property of [<code>scribeTitle</code>](#module_ScribeProvider..scribeTitle)  
+<a name="module_ScribeProvider..scribeTitle+scribify"></a>
+
+#### scribeTitle.scribify() ⇒ <code>string</code>
+Render the scribe object
+
+**Kind**: instance method of [<code>scribeTitle</code>](#module_ScribeProvider..scribeTitle)  
+<a name="module_ScribeProvider..scribeWatermark"></a>
+
+### ScribeProvider~scribeWatermark ⇐ <code>scribeBase</code>
+A class to generate a watermark on each page
+
+**Kind**: inner class of [<code>ScribeProvider</code>](#module_ScribeProvider)  
+**Extends**: <code>scribeBase</code>  
+
+* [~scribeWatermark](#module_ScribeProvider..scribeWatermark) ⇐ <code>scribeBase</code>
+    * [new scribeWatermark(text)](#new_module_ScribeProvider..scribeWatermark_new)
+    * [.text](#module_ScribeProvider..scribeWatermark+text) : <code>string</code>
+    * [.scribify()](#module_ScribeProvider..scribeWatermark+scribify) ⇒ <code>string</code>
+
+<a name="new_module_ScribeProvider..scribeWatermark_new"></a>
+
+#### new scribeWatermark(text)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| text | <code>string</code> | The text to render |
+
+<a name="module_ScribeProvider..scribeWatermark+text"></a>
+
+#### scribeWatermark.text : <code>string</code>
+sanitized text
+
+**Kind**: instance property of [<code>scribeWatermark</code>](#module_ScribeProvider..scribeWatermark)  
+<a name="module_ScribeProvider..scribeWatermark+scribify"></a>
+
+#### scribeWatermark.scribify() ⇒ <code>string</code>
+Render the scribe object
+
+**Kind**: instance method of [<code>scribeWatermark</code>](#module_ScribeProvider..scribeWatermark)  
