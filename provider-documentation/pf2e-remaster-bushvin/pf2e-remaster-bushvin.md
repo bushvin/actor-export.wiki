@@ -2,6 +2,8 @@
 
 This provider renders Bushvin's Modified PF2e Remaster Charactersheet. The most notable difference from the original is the action, free-action and reaction section.
 
+The original [Paizo Remastered Charactersheet PDF](https://downloads.paizo.com/RemasterPlayerCoreCharacterSheet.pdf) was modified using [Inkscape](https://inkscape.org/). The sources for this modified file can be found [here](https://github.com/bushvin/actor-export/blob/main/src/pdf/pf2e-remastered.svg).
+
 This provider does not use form fields, and embeds all necessary fonts folly or as a subset.
 
 ## Known working PDF viewers

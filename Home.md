@@ -14,6 +14,7 @@ Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
   
 - [pf2e-remaster](./pf2e-remaster)
 - [pf2e-remaster-bushvin](./pf2e-remaster-bushvin)
+- [pf2e-remaster-paizo](./pf2e-remaster-paizo)
   
 [providerList]: # (end)
 
