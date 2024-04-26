@@ -9,11 +9,13 @@ GenericHelper module
 * [GenericHelper](#module_GenericHelper)
     * [.genericHelper](#module_GenericHelper.genericHelper)
         * [.capitalize(value)](#module_GenericHelper.genericHelper.capitalize) ⇒ <code>string</code>
+        * [.evalCheckMark(value, checked, unchecked)](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
         * [.isRequiredArg(argName, functionName)](#module_GenericHelper.genericHelper.isRequiredArg)
         * [.quantifyNumber(value)](#module_GenericHelper.genericHelper.quantifyNumber) ⇒ <code>string</code>
         * [.shortOrdinal(number)](#module_GenericHelper.genericHelper.shortOrdinal) ⇒ <code>string</code>
         * [.stripHTMLtag(html, tag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
         * [.stripNestedHTMLtag(html, tag, childTag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
+        * [.unique(array)](#module_GenericHelper.genericHelper.unique) ⇒ <code>array</code>
 
 <a name="module_GenericHelper.genericHelper"></a>
 
@@ -24,11 +26,13 @@ This Generic Helper class provides universal static methods
 
 * [.genericHelper](#module_GenericHelper.genericHelper)
     * [.capitalize(value)](#module_GenericHelper.genericHelper.capitalize) ⇒ <code>string</code>
+    * [.evalCheckMark(value, checked, unchecked)](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
     * [.isRequiredArg(argName, functionName)](#module_GenericHelper.genericHelper.isRequiredArg)
     * [.quantifyNumber(value)](#module_GenericHelper.genericHelper.quantifyNumber) ⇒ <code>string</code>
     * [.shortOrdinal(number)](#module_GenericHelper.genericHelper.shortOrdinal) ⇒ <code>string</code>
     * [.stripHTMLtag(html, tag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
     * [.stripNestedHTMLtag(html, tag, childTag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
+    * [.unique(array)](#module_GenericHelper.genericHelper.unique) ⇒ <code>array</code>
 
 <a name="module_GenericHelper.genericHelper.capitalize"></a>
 
@@ -41,6 +45,19 @@ a helper function to capitalize a given string
 | Param | Type | Description |
 | --- | --- | --- |
 | value | <code>string</code> | String to capitalize |
+
+<a name="module_GenericHelper.genericHelper.evalCheckMark"></a>
+
+#### genericHelper.evalCheckMark(value, checked, unchecked) ⇒ <code>string</code>
+Return a checkmark based on the outcome of the provided logical value
+
+**Kind**: static method of [<code>genericHelper</code>](#module_GenericHelper.genericHelper)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| value | <code>boolean</code> |  | the value to evaulate |
+| checked | <code>string</code> | <code>&quot;x&quot;</code> | character to use when checked (default: x) |
+| unchecked | <code>string</code> |  | character to use when unchecked (default: empty string) |
 
 <a name="module_GenericHelper.genericHelper.isRequiredArg"></a>
 
@@ -112,4 +129,15 @@ Strip html tags from html elements based on the parent element tag
 | childTag | <code>string</code> | the name of the child tag to strip |
 | openTagReplace | <code>string</code> | the value to use to replace the opening tag with |
 | closeTagReplace | <code>string</code> | the value to use to replace the closing tag with |
+
+<a name="module_GenericHelper.genericHelper.unique"></a>
+
+#### genericHelper.unique(array) ⇒ <code>array</code>
+Return an array with unique elements
+
+**Kind**: static method of [<code>genericHelper</code>](#module_GenericHelper.genericHelper)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| array | <code>array</code> | the array to parse |
 

@@ -74,6 +74,7 @@ PF2eHelper module
             * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>array</code>
             * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>array</code>
             * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>array</code>
+            * [.items](#module_PF2eHelper..pf2eActor+items) : <code>array</code>
             * [.heldItems](#module_PF2eHelper..pf2eActor+heldItems) : <code>array</code>
             * [.consumables](#module_PF2eHelper..pf2eActor+consumables) : <code>array</code>
             * [.wornItems](#module_PF2eHelper..pf2eActor+wornItems) : <code>array</code>
@@ -99,7 +100,10 @@ PF2eHelper module
             * [.knownSpells](#module_PF2eHelper..pf2eActor+knownSpells) : <code>array</code>
             * [.knownFormulas](#module_PF2eHelper..pf2eActor+knownFormulas) : <code>array</code>
             * [.knownRituals](#module_PF2eHelper..pf2eActor+knownRituals) : <code>array</code>
-            * [.calculatePrice(price)](#module_PF2eHelper..pf2eActor+calculatePrice) ⇒ <code>array</code>
+            * [._items(containerId, level)](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>array</code>
+            * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>object</code>
+            * [.flatItems(itemList)](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>array</code>
+            * [._calculatePrice(price)](#module_PF2eHelper..pf2eActor+_calculatePrice) ⇒ <code>array</code>
         * [~pf2eActorPropertyError](#module_PF2eHelper..pf2eActorPropertyError) ⇐ <code>Error</code>
             * [new pf2eActorPropertyError(moduleName, className, methodName, message)](#new_module_PF2eHelper..pf2eActorPropertyError_new)
         * [~pf2ePlayer](#module_PF2eHelper..pf2ePlayer) ⇐ <code>pf2eActor</code>
@@ -376,6 +380,7 @@ pf2e actor abstraction base class
     * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>array</code>
     * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>array</code>
     * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>array</code>
+    * [.items](#module_PF2eHelper..pf2eActor+items) : <code>array</code>
     * [.heldItems](#module_PF2eHelper..pf2eActor+heldItems) : <code>array</code>
     * [.consumables](#module_PF2eHelper..pf2eActor+consumables) : <code>array</code>
     * [.wornItems](#module_PF2eHelper..pf2eActor+wornItems) : <code>array</code>
@@ -401,7 +406,10 @@ pf2e actor abstraction base class
     * [.knownSpells](#module_PF2eHelper..pf2eActor+knownSpells) : <code>array</code>
     * [.knownFormulas](#module_PF2eHelper..pf2eActor+knownFormulas) : <code>array</code>
     * [.knownRituals](#module_PF2eHelper..pf2eActor+knownRituals) : <code>array</code>
-    * [.calculatePrice(price)](#module_PF2eHelper..pf2eActor+calculatePrice) ⇒ <code>array</code>
+    * [._items(containerId, level)](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>array</code>
+    * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>object</code>
+    * [.flatItems(itemList)](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>array</code>
+    * [._calculatePrice(price)](#module_PF2eHelper..pf2eActor+_calculatePrice) ⇒ <code>array</code>
 
 <a name="new_module_PF2eHelper..pf2eActor_new"></a>
 
@@ -676,6 +684,12 @@ actor class feats
 actor class features
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+<a name="module_PF2eHelper..pf2eActor+items"></a>
+
+#### pf2eActor.items : <code>array</code>
+all actor items
+
+**Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+heldItems"></a>
 
 #### pf2eActor.heldItems : <code>array</code>
@@ -826,9 +840,43 @@ actor know formulas
 actor known rituals
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
-<a name="module_PF2eHelper..pf2eActor+calculatePrice"></a>
+<a name="module_PF2eHelper..pf2eActor+_items"></a>
 
-#### pf2eActor.calculatePrice(price) ⇒ <code>array</code>
+#### pf2eActor.\_items(containerId, level) ⇒ <code>array</code>
+Enumerate actor items in a container
+
+**Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| containerId | <code>null</code> \| <code>string</code> | <code></code> | the id of the container to get the items from (null for the root) |
+| level | <code>number</code> | <code>0</code> | a number indicating the level of depth the item is in |
+
+<a name="module_PF2eHelper..pf2eActor+_rawItem"></a>
+
+#### pf2eActor.\_rawItem(item) ⇒ <code>object</code>
+parse an item into the requested format
+
+**Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| item | <code>object</code> | the item to parse |
+
+<a name="module_PF2eHelper..pf2eActor+flatItems"></a>
+
+#### pf2eActor.flatItems(itemList) ⇒ <code>array</code>
+return a flat list of items
+
+**Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| itemList | <code>array</code> | list of items to parse |
+
+<a name="module_PF2eHelper..pf2eActor+_calculatePrice"></a>
+
+#### pf2eActor.\_calculatePrice(price) ⇒ <code>array</code>
 Calculate the price based on the price object
 
 **Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
