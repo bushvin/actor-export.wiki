@@ -10,13 +10,12 @@ Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
 
 ## Providers
 
-[providerList]: # (start)
-  
-- [pf2e-remaster](./pf2e-remaster)
-- [pf2e-remaster-bushvin](./pf2e-remaster-bushvin)
-- [pf2e-remaster-paizo](./pf2e-remaster-paizo)
-  
-[providerList]: # (end)
+Name | System | Description | Type | Author(s)
+--- | --- | --- | --- | ---
+PF2e Scribe Generator | pf2e (5.9.0+) | A set of templates to generate scribe.pf2.tools markdown | scribe.pf2.tools | [bushvin](https://github.com/bushvin)
+[Bushvin's PF2e Remaster Character sheet](./pf2e-remaster) (deprecated) | pf2e (5.9.0+) | A set of PDF sheets based on the Paizo Remastered Character Sheet | pdf | [bushvin](https://github.com/bushvin)
+[Bushvin's modified PF2e Remaster Character sheet](./pf2e-remaster-bushvin) | pf2e (5.9.0+) | A set of modified charactersheets based on Paizo's | pdf | [bushvin](https://github.com/bushvin)
+[PF2e Remaster Character sheet (original)](./pf2e-remaster-paizo) | pf2e (5.9.0+) | The official Paizo Remastered Character Sheet | pdf | [bushvin](https://github.com/bushvin)
 
 ## Development Guides
 
