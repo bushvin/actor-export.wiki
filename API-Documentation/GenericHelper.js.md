@@ -7,6 +7,8 @@ GenericHelper module
 **Copyright**: William Leemans 2024  
 
 * [GenericHelper](#module_GenericHelper)
+    * [.genericPropertyError](#module_GenericHelper.genericPropertyError) ⇐ <code>Error</code>
+        * [new exports.genericPropertyError(moduleName, className, methodName, message, errorClassName)](#new_module_GenericHelper.genericPropertyError_new)
     * [.genericHelper](#module_GenericHelper.genericHelper)
         * [.capitalize(value)](#module_GenericHelper.genericHelper.capitalize) ⇒ <code>string</code>
         * [.evalCheckMark(value, checked, unchecked)](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
@@ -16,6 +18,25 @@ GenericHelper module
         * [.stripHTMLtag(html, tag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
         * [.stripNestedHTMLtag(html, tag, childTag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
         * [.unique(array)](#module_GenericHelper.genericHelper.unique) ⇒ <code>array</code>
+
+<a name="module_GenericHelper.genericPropertyError"></a>
+
+### GenericHelper.genericPropertyError ⇐ <code>Error</code>
+Generic Property Error class
+
+**Kind**: static class of [<code>GenericHelper</code>](#module_GenericHelper)  
+**Extends**: <code>Error</code>  
+<a name="new_module_GenericHelper.genericPropertyError_new"></a>
+
+#### new exports.genericPropertyError(moduleName, className, methodName, message, errorClassName)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| moduleName | <code>string</code> | the name of the module the error has occurred in |
+| className | <code>string</code> | the name of the class the error has occurred in |
+| methodName | <code>string</code> | the name of the method the error has occurred in |
+| message | <code>string</code> | the error message |
+| errorClassName | <code>string</code> | the name of the error class |
 
 <a name="module_GenericHelper.genericHelper"></a>
 
