@@ -23,7 +23,7 @@ PDFProvider module
         * [.image(file, page, x, y, path, maxWidth, maxHeight, options)](#module_PDFProvider.pdfProvider+image)
         * [.updateFile()](#module_PDFProvider.pdfProvider+updateFile)
         * [.parseValue(value, parser)](#module_PDFProvider.pdfProvider+parseValue) ⇒
-        * [.textBox(file, page, x, y, width, height, text, options)](#module_PDFProvider.pdfProvider+textBox)
+        * [.textBox(reference, file, page, x, y, width, height, text, options)](#module_PDFProvider.pdfProvider+textBox)
 
 <a name="module_PDFProvider.pdfProvider"></a>
 
@@ -55,7 +55,7 @@ You should use:
     * [.image(file, page, x, y, path, maxWidth, maxHeight, options)](#module_PDFProvider.pdfProvider+image)
     * [.updateFile()](#module_PDFProvider.pdfProvider+updateFile)
     * [.parseValue(value, parser)](#module_PDFProvider.pdfProvider+parseValue) ⇒
-    * [.textBox(file, page, x, y, width, height, text, options)](#module_PDFProvider.pdfProvider+textBox)
+    * [.textBox(reference, file, page, x, y, width, height, text, options)](#module_PDFProvider.pdfProvider+textBox)
 
 <a name="new_module_PDFProvider.pdfProvider_new"></a>
 
@@ -215,8 +215,8 @@ Store image information
 
 | Param | Type | Description |
 | --- | --- | --- |
-| file | <code>string</code> | the pdf filename to apply the image to ('all' means all PDFs) |
-| page | <code>number</code> | The page to add the image to |
+| file | <code>string</code> \| <code>array</code> | the pdf filename(s) to apply the image to ('all' means all PDFs) |
+| page | <code>number</code> \| <code>array</code> | The page(s) to add the image to |
 | x | <code>number</code> | The x coordinate for the image |
 | y | <code>number</code> | The y coordinate for the image |
 | path | <code>string</code> | The url to the image to add |
@@ -245,15 +245,16 @@ asynchronously parse a value through a function
 
 <a name="module_PDFProvider.pdfProvider+textBox"></a>
 
-#### pdfProvider.textBox(file, page, x, y, width, height, text, options)
+#### pdfProvider.textBox(reference, file, page, x, y, width, height, text, options)
 Store pdf text box information
 
 **Kind**: instance method of [<code>pdfProvider</code>](#module_PDFProvider.pdfProvider)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| file | <code>string</code> | the pdf filename to apply the text box to ('all' means all PDFs) |
-| page | <code>number</code> | The page to add the text box to |
+| reference | <code>string</code> | a reference for the textBox added (for debugging purposes) |
+| file | <code>string</code> \| <code>array</code> | the pdf filename(s) to apply the text box to ('all' means all PDFs) |
+| page | <code>number</code> \| <code>array</code> | The page(s) to add the text box to |
 | x | <code>number</code> | The x coordinate for the text box (in % of the page width) |
 | y | <code>number</code> | The y coordinate for the text box (in % of the page height) |
 | width | <code>number</code> | The width of the text box to add (in % of the page width) |
