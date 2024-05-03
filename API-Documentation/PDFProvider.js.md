@@ -10,6 +10,7 @@ PDFProvider module
     * [.pdfProvider](#module_PDFProvider.pdfProvider) ⇐ <code>baseProvider</code>
         * [new exports.pdfProvider(actor)](#new_module_PDFProvider.pdfProvider_new)
         * [.convertHexColorToRgb(hex)](#module_PDFProvider.pdfProvider+convertHexColorToRgb) ⇒ <code>array</code>
+        * [.createFile()](#module_PDFProvider.pdfProvider+createFile) ⇒ <code>undefined</code>
         * [.defaultFont(font, size, lineHeight)](#module_PDFProvider.pdfProvider+defaultFont)
         * [.defaultFontColor(color)](#module_PDFProvider.pdfProvider+defaultFontColor)
         * [.embedImage(pdf, imageData)](#module_PDFProvider.pdfProvider+embedImage)
@@ -42,6 +43,7 @@ You should use:
 * [.pdfProvider](#module_PDFProvider.pdfProvider) ⇐ <code>baseProvider</code>
     * [new exports.pdfProvider(actor)](#new_module_PDFProvider.pdfProvider_new)
     * [.convertHexColorToRgb(hex)](#module_PDFProvider.pdfProvider+convertHexColorToRgb) ⇒ <code>array</code>
+    * [.createFile()](#module_PDFProvider.pdfProvider+createFile) ⇒ <code>undefined</code>
     * [.defaultFont(font, size, lineHeight)](#module_PDFProvider.pdfProvider+defaultFont)
     * [.defaultFontColor(color)](#module_PDFProvider.pdfProvider+defaultFontColor)
     * [.embedImage(pdf, imageData)](#module_PDFProvider.pdfProvider+embedImage)
@@ -77,6 +79,12 @@ Convert Hexadecimal color (HTML) to RGB
 | --- | --- | --- |
 | hex | <code>string</code> | The hexadecimal value (html color) representing a color |
 
+<a name="module_PDFProvider.pdfProvider+createFile"></a>
+
+#### pdfProvider.createFile() ⇒ <code>undefined</code>
+Create a file when no file is associated with the provider sheet
+
+**Kind**: instance method of [<code>pdfProvider</code>](#module_PDFProvider.pdfProvider)  
 <a name="module_PDFProvider.pdfProvider+defaultFont"></a>
 
 #### pdfProvider.defaultFont(font, size, lineHeight)

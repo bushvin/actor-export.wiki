@@ -11,12 +11,14 @@ BaseProvider module
         * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
         * [.providerFullFilePath](#module_BaseProvider.baseProvider+providerFullFilePath)
         * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
+        * [.clone()](#module_BaseProvider.baseProvider+clone) ⇒ <code>Object</code>
         * [.createFile()](#module_BaseProvider.baseProvider+createFile) ⇒ <code>Promise</code>
         * [.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)](#module_BaseProvider.baseProvider+download)
         * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
         * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
         * [.saveFile()](#module_BaseProvider.baseProvider+saveFile)
         * [.updateFile()](#module_BaseProvider.baseProvider+updateFile)
+        * [.uploadCustomProviderFile()](#module_BaseProvider.baseProvider+uploadCustomProviderFile) ⇒ <code>Promise</code>
         * [.urlExists(url)](#module_BaseProvider.baseProvider+urlExists) ⇒ <code>boolean</code>
 
 <a name="module_BaseProvider.baseProvider"></a>
@@ -30,12 +32,14 @@ The base Provider class with required basic functionality for all providers
     * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
     * [.providerFullFilePath](#module_BaseProvider.baseProvider+providerFullFilePath)
     * [.cleanFoundryMarkup(value, helper)](#module_BaseProvider.baseProvider+cleanFoundryMarkup) ⇒ <code>string</code>
+    * [.clone()](#module_BaseProvider.baseProvider+clone) ⇒ <code>Object</code>
     * [.createFile()](#module_BaseProvider.baseProvider+createFile) ⇒ <code>Promise</code>
     * [.download(providerRootPath, providerFilePath, providerDestinationFileName, postDownloadFunction)](#module_BaseProvider.baseProvider+download)
     * [.loadImage(src)](#module_BaseProvider.baseProvider+loadImage) ⇒ <code>Promise.&lt;HTMLImageElement&gt;</code>
     * [.notify(severity, message, options)](#module_BaseProvider.baseProvider+notify)
     * [.saveFile()](#module_BaseProvider.baseProvider+saveFile)
     * [.updateFile()](#module_BaseProvider.baseProvider+updateFile)
+    * [.uploadCustomProviderFile()](#module_BaseProvider.baseProvider+uploadCustomProviderFile) ⇒ <code>Promise</code>
     * [.urlExists(url)](#module_BaseProvider.baseProvider+urlExists) ⇒ <code>boolean</code>
 
 <a name="new_module_BaseProvider.baseProvider_new"></a>
@@ -65,6 +69,12 @@ Cleanup Foundry Markup entries
 | value | <code>string</code> | the string to be cleaned |
 | helper | <code>object</code> | the helper object to use to clean up the value |
 
+<a name="module_BaseProvider.baseProvider+clone"></a>
+
+#### baseProvider.clone() ⇒ <code>Object</code>
+Deep clone the Provider
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
 <a name="module_BaseProvider.baseProvider+createFile"></a>
 
 #### baseProvider.createFile() ⇒ <code>Promise</code>
@@ -127,6 +137,12 @@ Save the file
 
 #### baseProvider.updateFile()
 Update the file
+
+**Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
+<a name="module_BaseProvider.baseProvider+uploadCustomProviderFile"></a>
+
+#### baseProvider.uploadCustomProviderFile() ⇒ <code>Promise</code>
+Upload the file and return it as an ArrayBuffer
 
 **Kind**: instance method of [<code>baseProvider</code>](#module_BaseProvider.baseProvider)  
 <a name="module_BaseProvider.baseProvider+urlExists"></a>
