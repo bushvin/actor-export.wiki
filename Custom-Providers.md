@@ -67,6 +67,10 @@ This tool allows you to convert existing [pdf-export](https://github.com/arcanis
 
 This python tool only needs one argument, the full path to your mapping file, and will print a custom provider to be used in the custom provider dialog. PDF files can only be uploaded through the actor export dialog.
 
+| :warning: | Your mileage may vary depending on the quality of the mappings file. The tool performs some basic cleanup, but since it is a basic text parser, some mapping files may not work 100% |
+|---|:---|
+
+
 ## Examples
 
 ## Conversion of a pdf-export mappings file
