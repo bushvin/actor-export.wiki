@@ -46,6 +46,7 @@ DND5eHelper module
             * [.traits](#module_DND5eHelper..dnd5eActor+traits) : <code>array</code>
             * [.weaponProficiencies](#module_DND5eHelper..dnd5eActor+weaponProficiencies) : <code>array</code>
             * [.xp](#module_DND5eHelper..dnd5eActor+xp)
+            * [.removeSecrets(html)](#module_DND5eHelper..dnd5eActor+removeSecrets) ⇒ <code>string</code>
         * [~dnd5eActorPropertyError](#module_DND5eHelper..dnd5eActorPropertyError) ⇐ <code>Error</code>
             * [new dnd5eActorPropertyError(moduleName, className, methodName, message)](#new_module_DND5eHelper..dnd5eActorPropertyError_new)
         * [~dnd5ePlayer](#module_DND5eHelper..dnd5ePlayer) ⇐ <code>dnd5eActor</code>
@@ -116,6 +117,7 @@ D&D 5e actor abstraction base class
     * [.traits](#module_DND5eHelper..dnd5eActor+traits) : <code>array</code>
     * [.weaponProficiencies](#module_DND5eHelper..dnd5eActor+weaponProficiencies) : <code>array</code>
     * [.xp](#module_DND5eHelper..dnd5eActor+xp)
+    * [.removeSecrets(html)](#module_DND5eHelper..dnd5eActor+removeSecrets) ⇒ <code>string</code>
 
 <a name="new_module_DND5eHelper..dnd5eActor_new"></a>
 
@@ -324,6 +326,17 @@ get the actor's weapon proficiencies
 get the actor's XP count
 
 **Kind**: instance property of [<code>dnd5eActor</code>](#module_DND5eHelper..dnd5eActor)  
+<a name="module_DND5eHelper..dnd5eActor+removeSecrets"></a>
+
+#### dnd5eActor.removeSecrets(html) ⇒ <code>string</code>
+Remove secrets from the given html
+
+**Kind**: instance method of [<code>dnd5eActor</code>](#module_DND5eHelper..dnd5eActor)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| html | <code>string</code> | the html to be stripped of secrets |
+
 <a name="module_DND5eHelper..dnd5eActorPropertyError"></a>
 
 ### DND5eHelper~dnd5eActorPropertyError ⇐ <code>Error</code>

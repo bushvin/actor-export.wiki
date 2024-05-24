@@ -7,6 +7,8 @@ BaseProvider module
 **Copyright**: William Leemans 2024  
 
 * [BaseProvider](#module_BaseProvider)
+    * [.providerError](#module_BaseProvider.providerError)
+        * [new exports.providerError(className, methodName, message, errorClassName)](#new_module_BaseProvider.providerError_new)
     * [.baseProvider](#module_BaseProvider.baseProvider)
         * [new exports.baseProvider(actor)](#new_module_BaseProvider.baseProvider_new)
         * [.providerFullFilePath](#module_BaseProvider.baseProvider+providerFullFilePath)
@@ -20,6 +22,23 @@ BaseProvider module
         * [.updateFile()](#module_BaseProvider.baseProvider+updateFile)
         * [.uploadCustomProviderFile()](#module_BaseProvider.baseProvider+uploadCustomProviderFile) ⇒ <code>Promise</code>
         * [.urlExists(url)](#module_BaseProvider.baseProvider+urlExists) ⇒ <code>boolean</code>
+
+<a name="module_BaseProvider.providerError"></a>
+
+### BaseProvider.providerError
+An error class to use for raising Provider-related errors
+
+**Kind**: static class of [<code>BaseProvider</code>](#module_BaseProvider)  
+<a name="new_module_BaseProvider.providerError_new"></a>
+
+#### new exports.providerError(className, methodName, message, errorClassName)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| className | <code>string</code> | The name of the class the error is related to |
+| methodName | <code>string</code> | The name of the method the error is related to |
+| message | <code>string</code> | An error message |
+| errorClassName | <code>string</code> | the name of the error class raising the error |
 
 <a name="module_BaseProvider.baseProvider"></a>
 
