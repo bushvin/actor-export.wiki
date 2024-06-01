@@ -51,7 +51,7 @@ Head over to the Custom provider page.
 Assuming we want to work on a provider for a pdf file, start off with the following template:
 
 ```JavaScript
-import { pdfProvider } from 'http://korriban.home:30030/modules/actor-export/scripts/lib/providers/PDFProvider.js';
+import { pdfProvider } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/providers/PDFProvider.js';
 
 const mapper = new pdfProvider(actor);
 mapper.debugProvider = true;
@@ -101,7 +101,7 @@ typing `actor.exportToJSON()` in the JavaScript console will prompt you to save 
 
 Alternatively, you can use any of the helper classes for specific systems I have created.
 
-| :pencil2: | 2 helper classes are available for your convenience: [pf2e](scripts/lib/helpers/PF2eHelper.js) and [dnd5e](scripts/lib/helpers/DND5eHelper.js) |
+| :pencil2: | 2 helper classes are available for your convenience: [pf2e](./PF2eHelper.js) and [dnd5e](./DND5eHelper.js) |
 |:---:|:---|
 
 The advantage of using these helper classes is that *you* do not need to keep track of any changes in the actor schema, *I* do.
@@ -113,8 +113,8 @@ If a specific property is missing, or wrong, let me know.
 Assuming we will use the pf2e helper, we need to update the code to:
 
 ```JavaScript
-import { pdfProvider } from 'http://korriban.home:30030/modules/actor-export/scripts/lib/providers/PDFProvider.js';
-import { pf2eHelper } from 'http://korriban.home:30030/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
+import { pdfProvider } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/providers/PDFProvider.js';
+import { pf2eHelper } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
 
 const mapper = new pdfProvider(actor);
 mapper.debugProvider = true;
@@ -127,7 +127,7 @@ export { mapper };
 
 I've added
 
-> `import { pf2eHelper } from 'http://korriban.home:30030/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';`
+> `import { pf2eHelper } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';`
 
 to import the necessary code for the helper, and
 
@@ -178,8 +178,8 @@ using the raw actor data or with the helper:
 In this case our code becomes:
 
 ```JavaScript
-import { pdfProvider } from 'http://korriban.home:30030/modules/actor-export/scripts/lib/providers/PDFProvider.js';
-import { pf2eHelper } from 'http://korriban.home:30030/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
+import { pdfProvider } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/providers/PDFProvider.js';
+import { pf2eHelper } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
 
 const mapper = new pdfProvider(actor);
 mapper.debugProvider = true;
