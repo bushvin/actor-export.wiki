@@ -194,3 +194,73 @@ mapper.field('all', 'OwnerName', character.ownerName);
 export { mapper };
 
 ```
+
+### Adding free text to your PDF
+
+Optionally you can add free text to your PDF at arbitrary locations. The advantage is that you do not need to 'extend' PDFs with form fields, which can be cumbersome, and cause your PDF to grow (considerably) in size.
+
+You need to figure out where to place your text, and I do that using Gimp.
+
+Import the PDF into your image editor, using the dimensions provided by the debug output of your custom provider. Now the available pages are available as different layers, and I can easily find x and y coordinates, and width and height.
+
+Adding free text is more complicated, as you need to format your text as well. There are a couple of methods which will help you out, but this can be more tricky that just form fields.
+
+Here's an example of adding the character name as free text, using the `textBox` [method](./PDFProvider.js#module_PDFProvider.pdfProvider+textBox):
+
+```JavaScript
+import { pdfProvider } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/providers/PDFProvider.js';
+import { pf2eHelper } from 'https://<replace with your hostname>/modules/actor-export/scripts/lib/helpers/PF2eHelper.js';
+
+const mapper = new pdfProvider(actor);
+mapper.defaultFont('MarkerFelt.ttf', 12, 14);
+mapper.defaultFontColor('#01579b');
+mapper.debugProvider = true;
+
+const character = pf2eHelper.getActorObject(game, actor);
+mapper.textBox('character name', 'all', 0, 240, 39, 125, 14, character.name);
+
+export { mapper };
+```
+
+I've added
+
+> ```JavaScript
+> mapper.defaultFont('MarkerFelt.ttf', 12, 14);
+> ```
+
+To specify the default font (MarkerFelt.ttf) to use, fontsize (12px) and line height (14px). Currently, only 'MarkerFelt.ttf' is available.
+
+and:
+
+> ```JavaScript
+> mapper.defaultFontColor('#01579b');
+> ```
+
+To specify the default font color. It's HTML-style color, so you can change this easily
+
+and finally:
+
+> ```JavaScript
+> mapper.textBox('character name', 'all', 0, 240, 39, 125, 14, character.name);
+> ```
+
+To write the character name on page 0 (first page) at coordinates 240,39 (x,y) in a box 125px wide by 14px high.
+
+You're not limited to just 1 font (wel actually, you are at this time), and size, there are a lot of options you can specify on a per entry basis:
+
+> ```JavaScript
+> let option = { size: 16, lineHeight: 18, halign: 'center' };
+> mapper.textBox('character name', 'all', 0, 240, 39, 125, 14, character.name, option);
+> ```
+
+would place the same text at the same location, but with bigger font size, and it would horizontally justify it in the 125x14px box.
+
+### Adding images to your PDF
+
+using the `image` [method](./PDFProvider.js#module_PDFProvider.pdfProvider+image), you can add images to a particular page at a particular location:
+
+```JavaScript
+mapper.image('all', 2, 29, 39, actor.img, 178, 265);
+```
+
+This adds the actor's image to page 2 (third page) at coordinates 29,39, and will not exceed the square which is 178x265px.
