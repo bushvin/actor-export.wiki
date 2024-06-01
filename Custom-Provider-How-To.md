@@ -1,5 +1,3 @@
-# Custom provider how-to
-
 This guide will try to explain the way I create custom providers. I will use the PDF provider as an example.
 
 ## Skills

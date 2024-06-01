@@ -22,4 +22,6 @@ PF2e Scribe Generator | pf2e (5.9.0+) | A set of templates to generate scribe.pf
 
 [Custom Providers](./Custom-Providers)
 
+[Custom Provider How-To](./Custom-Provider-How-To)
+
 [API Documentation](./API-Documentation)
