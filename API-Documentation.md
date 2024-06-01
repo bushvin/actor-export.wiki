@@ -8,6 +8,8 @@ This is a list of classes written for this module
 
 [scripts/lib/helpers/GenericHelper.js](GenericHelper.js)
 
+[scripts/lib/helpers/DND5eHelper.js](DND5eHelper.js)
+
 [scripts/lib/helpers/PF2eHelper.js](PF2eHelper.js)
 
 ## Providers
