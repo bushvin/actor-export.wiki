@@ -1,7 +1,7 @@
 <a name="module_GenericHelper"></a>
 
 ## GenericHelper
-GenericHelper module
+GenericHelper module. The boilerplate and default helper for characters.
 
 **Author**: William Leemans  
 **Copyright**: William Leemans 2024  
@@ -11,12 +11,12 @@ GenericHelper module
         * [new exports.genericPropertyError(moduleName, className, methodName, message, errorClassName)](#new_module_GenericHelper.genericPropertyError_new)
     * [.genericHelper](#module_GenericHelper.genericHelper)
         * [.capitalize(value)](#module_GenericHelper.genericHelper.capitalize) ⇒ <code>string</code>
-        * [.evalCheckMark(value, checked, unchecked)](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
+        * [.evalCheckMark(condition, [checked], [unchecked])](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
         * [.isRequiredArg(argName, functionName)](#module_GenericHelper.genericHelper.isRequiredArg)
         * [.quantifyNumber(value)](#module_GenericHelper.genericHelper.quantifyNumber) ⇒ <code>string</code>
         * [.shortOrdinal(number)](#module_GenericHelper.genericHelper.shortOrdinal) ⇒ <code>string</code>
-        * [.stripHTMLtag(html, tag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
-        * [.stripNestedHTMLtag(html, tag, childTag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
+        * [.stripHTMLtag(html, tag, [openTagReplace], [closeTagReplace])](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
+        * [.stripNestedHTMLtag(html, tag, childTag, [openTagReplace], [closeTagReplace])](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
         * [.unique(array)](#module_GenericHelper.genericHelper.unique) ⇒ <code>array</code>
 
 <a name="module_GenericHelper.genericPropertyError"></a>
@@ -47,12 +47,12 @@ This Generic Helper class provides universal static methods
 
 * [.genericHelper](#module_GenericHelper.genericHelper)
     * [.capitalize(value)](#module_GenericHelper.genericHelper.capitalize) ⇒ <code>string</code>
-    * [.evalCheckMark(value, checked, unchecked)](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
+    * [.evalCheckMark(condition, [checked], [unchecked])](#module_GenericHelper.genericHelper.evalCheckMark) ⇒ <code>string</code>
     * [.isRequiredArg(argName, functionName)](#module_GenericHelper.genericHelper.isRequiredArg)
     * [.quantifyNumber(value)](#module_GenericHelper.genericHelper.quantifyNumber) ⇒ <code>string</code>
     * [.shortOrdinal(number)](#module_GenericHelper.genericHelper.shortOrdinal) ⇒ <code>string</code>
-    * [.stripHTMLtag(html, tag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
-    * [.stripNestedHTMLtag(html, tag, childTag, openTagReplace, closeTagReplace)](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
+    * [.stripHTMLtag(html, tag, [openTagReplace], [closeTagReplace])](#module_GenericHelper.genericHelper.stripHTMLtag) ⇒ <code>string</code>
+    * [.stripNestedHTMLtag(html, tag, childTag, [openTagReplace], [closeTagReplace])](#module_GenericHelper.genericHelper.stripNestedHTMLtag) ⇒ <code>string</code>
     * [.unique(array)](#module_GenericHelper.genericHelper.unique) ⇒ <code>array</code>
 
 <a name="module_GenericHelper.genericHelper.capitalize"></a>
@@ -69,16 +69,16 @@ a helper function to capitalize a given string
 
 <a name="module_GenericHelper.genericHelper.evalCheckMark"></a>
 
-#### genericHelper.evalCheckMark(value, checked, unchecked) ⇒ <code>string</code>
+#### genericHelper.evalCheckMark(condition, [checked], [unchecked]) ⇒ <code>string</code>
 Return a checkmark based on the outcome of the provided logical value
 
 **Kind**: static method of [<code>genericHelper</code>](#module_GenericHelper.genericHelper)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| value | <code>boolean</code> |  | the value to evaulate |
-| checked | <code>string</code> | <code>&quot;x&quot;</code> | character to use when checked (default: x) |
-| unchecked | <code>string</code> |  | character to use when unchecked (default: empty string) |
+| condition | <code>boolean</code> |  | the condition to evaluate |
+| [checked] | <code>string</code> | <code>&quot;&#x27;x&#x27;&quot;</code> | character to use when checked |
+| [unchecked] | <code>string</code> | <code>&quot;&#x27;&#x27;&quot;</code> | character to use when unchecked |
 
 <a name="module_GenericHelper.genericHelper.isRequiredArg"></a>
 
@@ -122,34 +122,34 @@ Return the short ordinal of the provided number
 
 <a name="module_GenericHelper.genericHelper.stripHTMLtag"></a>
 
-#### genericHelper.stripHTMLtag(html, tag, openTagReplace, closeTagReplace) ⇒ <code>string</code>
+#### genericHelper.stripHTMLtag(html, tag, [openTagReplace], [closeTagReplace]) ⇒ <code>string</code>
 Strip html tags from text, possibly replacing opening and/or closing tags
 
 **Kind**: static method of [<code>genericHelper</code>](#module_GenericHelper.genericHelper)  
 **Returns**: <code>string</code> - the stripped html text  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| html | <code>string</code> | the HTML code to strip |
-| tag | <code>string</code> | the name of the tag to strip |
-| openTagReplace | <code>string</code> | the value to use to replace the opening tag with |
-| closeTagReplace | <code>string</code> | the value to use to replace the closing tag with |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| html | <code>string</code> |  | the HTML code to strip |
+| tag | <code>string</code> |  | the name of the tag to strip |
+| [openTagReplace] | <code>string</code> | <code>&quot;&#x27;&#x27;&quot;</code> | the value to use to replace the opening tag with |
+| [closeTagReplace] | <code>string</code> | <code>&quot;&#x27;&#x27;&quot;</code> | the value to use to replace the closing tag with |
 
 <a name="module_GenericHelper.genericHelper.stripNestedHTMLtag"></a>
 
-#### genericHelper.stripNestedHTMLtag(html, tag, childTag, openTagReplace, closeTagReplace) ⇒ <code>string</code>
+#### genericHelper.stripNestedHTMLtag(html, tag, childTag, [openTagReplace], [closeTagReplace]) ⇒ <code>string</code>
 Strip html tags from html elements based on the parent element tag
 
 **Kind**: static method of [<code>genericHelper</code>](#module_GenericHelper.genericHelper)  
 **Returns**: <code>string</code> - the stripped html text  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| html | <code>string</code> | the HTML code to strip |
-| tag | <code>string</code> | the name of the parent tag to strip child tags |
-| childTag | <code>string</code> | the name of the child tag to strip |
-| openTagReplace | <code>string</code> | the value to use to replace the opening tag with |
-| closeTagReplace | <code>string</code> | the value to use to replace the closing tag with |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| html | <code>string</code> |  | the HTML code to strip |
+| tag | <code>string</code> |  | the name of the parent tag to strip child tags |
+| childTag | <code>string</code> |  | the name of the child tag to strip |
+| [openTagReplace] | <code>string</code> | <code>&quot;&#x27;&#x27;&quot;</code> | the value to use to replace the opening tag with |
+| [closeTagReplace] | <code>string</code> | <code>&quot;&#x27;&#x27;&quot;</code> | the value to use to replace the closing tag with |
 
 <a name="module_GenericHelper.genericHelper.unique"></a>
 

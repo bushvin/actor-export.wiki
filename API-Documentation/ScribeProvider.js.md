@@ -23,7 +23,7 @@ ScribeProvider module
             * [.stripFoundryElements(value)](#module_ScribeProvider..scribeBase+stripFoundryElements) ⇒ <code>string</code>
             * [.stripHTMLtag(value)](#module_ScribeProvider..scribeBase+stripHTMLtag) ⇒ <code>string</code>
         * [~scribeItem](#module_ScribeProvider..scribeItem) ⇐ <code>scribeBase</code>
-            * [new scribeItem(name, type, rank, traits, usage, description, labelLevel)](#new_module_ScribeProvider..scribeItem_new)
+            * [new scribeItem(name, type, rank, traits, usage, description, [labelLevel])](#new_module_ScribeProvider..scribeItem_new)
             * [.usage](#module_ScribeProvider..scribeItem+usage) : <code>string</code>
             * [.description](#module_ScribeProvider..scribeItem+description) : <code>string</code>
             * [.scribify()](#module_ScribeProvider..scribeItem+scribify) ⇒ <code>string</code>
@@ -217,26 +217,26 @@ Scribe Item wrapper
 **Extends**: <code>scribeBase</code>  
 
 * [~scribeItem](#module_ScribeProvider..scribeItem) ⇐ <code>scribeBase</code>
-    * [new scribeItem(name, type, rank, traits, usage, description, labelLevel)](#new_module_ScribeProvider..scribeItem_new)
+    * [new scribeItem(name, type, rank, traits, usage, description, [labelLevel])](#new_module_ScribeProvider..scribeItem_new)
     * [.usage](#module_ScribeProvider..scribeItem+usage) : <code>string</code>
     * [.description](#module_ScribeProvider..scribeItem+description) : <code>string</code>
     * [.scribify()](#module_ScribeProvider..scribeItem+scribify) ⇒ <code>string</code>
 
 <a name="new_module_ScribeProvider..scribeItem_new"></a>
 
-#### new scribeItem(name, type, rank, traits, usage, description, labelLevel)
+#### new scribeItem(name, type, rank, traits, usage, description, [labelLevel])
 This class provides a renderer for the item scribe resource.
 
 
-| Param | Type | Description |
-| --- | --- | --- |
-| name | <code>string</code> | the name of the item |
-| type | <code>string</code> | the type of the item |
-| rank | <code>number</code> | the rank of the item |
-| traits | <code>array</code> | the traits of the item |
-| usage | <code>string</code> | the usage text of the item |
-| description | <code>string</code> | the descrition text of the item |
-| labelLevel | <code>number</code> | the level of the label of the item |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| name | <code>string</code> |  | the name of the item |
+| type | <code>string</code> |  | the type of the item |
+| rank | <code>number</code> |  | the rank of the item |
+| traits | <code>Array.&lt;string&gt;</code> |  | the traits of the item |
+| usage | <code>string</code> |  | the usage text of the item |
+| description | <code>string</code> |  | the description text of the item |
+| [labelLevel] | <code>number</code> | <code>0</code> | the level of the label of the item |
 
 <a name="module_ScribeProvider..scribeItem+usage"></a>
 

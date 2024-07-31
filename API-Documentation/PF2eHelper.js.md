@@ -1,7 +1,7 @@
 <a name="module_PF2eHelper"></a>
 
 ## PF2eHelper
-PF2eHelper module
+PF2eHelper module. Provides a couple of classes to easily manage your PF2e characters.
 
 **Author**: William Leemans  
 **Copyright**: William Leemans 2024  
@@ -30,24 +30,26 @@ PF2eHelper module
     * _inner_
         * [~pf2eActor](#module_PF2eHelper..pf2eActor)
             * [new pf2eActor(game, actor)](#new_module_PF2eHelper..pf2eActor_new)
+            * [.spellcastingTraditions](#module_PF2eHelper..pf2eActor+spellcastingTraditions) : <code>Array.&lt;string&gt;</code>
+            * [.spellcastingTypes](#module_PF2eHelper..pf2eActor+spellcastingTypes) : <code>Array.&lt;string&gt;</code>
             * [.name](#module_PF2eHelper..pf2eActor+name) : <code>string</code>
             * [.ownerName](#module_PF2eHelper..pf2eActor+ownerName) : <code>string</code>
-            * [.traits](#module_PF2eHelper..pf2eActor+traits) : <code>array</code>
-            * [.ancestry](#module_PF2eHelper..pf2eActor+ancestry) : <code>string</code>
-            * [.heritage](#module_PF2eHelper..pf2eActor+heritage) : <code>string</code>
+            * [.traits](#module_PF2eHelper..pf2eActor+traits) : <code>Array.&lt;string&gt;</code>
+            * [.ancestry](#module_PF2eHelper..pf2eActor+ancestry) : <code>actorAncestry</code>
+            * [.heritage](#module_PF2eHelper..pf2eActor+heritage) : <code>actorHeritage</code>
             * [.size](#module_PF2eHelper..pf2eActor+size) : <code>string</code>
-            * [.background](#module_PF2eHelper..pf2eActor+background) : <code>Object</code>
-            * [.class](#module_PF2eHelper..pf2eActor+class) : <code>string</code>
+            * [.background](#module_PF2eHelper..pf2eActor+background) : <code>actorBackground</code>
+            * [.class](#module_PF2eHelper..pf2eActor+class) : <code>actorClass</code>
             * [.level](#module_PF2eHelper..pf2eActor+level) : <code>number</code> \| <code>string</code>
             * [.xp](#module_PF2eHelper..pf2eActor+xp) : <code>number</code> \| <code>string</code>
             * [.heroPoints](#module_PF2eHelper..pf2eActor+heroPoints) : <code>number</code>
-            * [.attributes](#module_PF2eHelper..pf2eActor+attributes) : <code>Object</code>
-            * [.ac](#module_PF2eHelper..pf2eActor+ac) : <code>Object</code>
+            * [.attributes](#module_PF2eHelper..pf2eActor+attributes) : <code>actorAttributes</code>
+            * [.ac](#module_PF2eHelper..pf2eActor+ac) : <code>actorAC</code>
             * [.hasShieldEquipped](#module_PF2eHelper..pf2eActor+hasShieldEquipped) : <code>boolean</code>
-            * [.equippedShield](#module_PF2eHelper..pf2eActor+equippedShield) : <code>Object</code>
-            * [.defenseProficiencies](#module_PF2eHelper..pf2eActor+defenseProficiencies) : <code>Object</code>
-            * [.savingThrows](#module_PF2eHelper..pf2eActor+savingThrows) : <code>Object</code>
-            * [.hp](#module_PF2eHelper..pf2eActor+hp) : <code>Object</code>
+            * [.equippedShield](#module_PF2eHelper..pf2eActor+equippedShield) : <code>actorEquippedShield</code>
+            * [.defenseProficiencies](#module_PF2eHelper..pf2eActor+defenseProficiencies) : <code>actorDefenseProficiencies</code>
+            * [.savingThrows](#module_PF2eHelper..pf2eActor+savingThrows) : <code>actorSavingThrows</code>
+            * [.hp](#module_PF2eHelper..pf2eActor+hp) : <code>actorHP</code>
             * [.dying](#module_PF2eHelper..pf2eActor+dying) : <code>Object</code>
             * [.wounded](#module_PF2eHelper..pf2eActor+wounded) : <code>Object</code>
             * [.immunities](#module_PF2eHelper..pf2eActor+immunities) : <code>string</code>
@@ -62,35 +64,35 @@ PF2eHelper module
             * [.equippedArmor](#module_PF2eHelper..pf2eActor+equippedArmor) : <code>Object</code>
             * [.baseSpeed](#module_PF2eHelper..pf2eActor+baseSpeed) : <code>string</code>
             * [.baseMovement](#module_PF2eHelper..pf2eActor+baseMovement) : <code>Object</code>
-            * [.movement](#module_PF2eHelper..pf2eActor+movement) : <code>array</code>
-            * [.strikes](#module_PF2eHelper..pf2eActor+strikes) : <code>array</code>
+            * [.movement](#module_PF2eHelper..pf2eActor+movement) : <code>Array.&lt;Object&gt;</code>
+            * [.strikes](#module_PF2eHelper..pf2eActor+strikes) : <code>Array.&lt;Object&gt;</code>
             * [.weaponProficiencies](#module_PF2eHelper..pf2eActor+weaponProficiencies) : <code>Object</code>
             * [.classDC](#module_PF2eHelper..pf2eActor+classDC) : <code>Object</code>
-            * [.ancestryAndHeritageAbilities](#module_PF2eHelper..pf2eActor+ancestryAndHeritageAbilities) : <code>array</code>
-            * [.ancestryFeats](#module_PF2eHelper..pf2eActor+ancestryFeats) : <code>array</code>
-            * [.backgroundSkillFeats](#module_PF2eHelper..pf2eActor+backgroundSkillFeats) : <code>array</code>
-            * [.skillFeats](#module_PF2eHelper..pf2eActor+skillFeats) : <code>array</code>
-            * [.generalFeats](#module_PF2eHelper..pf2eActor+generalFeats) : <code>array</code>
-            * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>array</code>
-            * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>array</code>
-            * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>array</code>
-            * [.items](#module_PF2eHelper..pf2eActor+items) : <code>array</code>
-            * [.heldItems](#module_PF2eHelper..pf2eActor+heldItems) : <code>array</code>
-            * [.consumables](#module_PF2eHelper..pf2eActor+consumables) : <code>array</code>
-            * [.wornItems](#module_PF2eHelper..pf2eActor+wornItems) : <code>array</code>
-            * [.coins](#module_PF2eHelper..pf2eActor+coins) : <code>Object</code>
+            * [.ancestryAndHeritageAbilities](#module_PF2eHelper..pf2eActor+ancestryAndHeritageAbilities) : <code>Array.&lt;Heritage&gt;</code>
+            * [.ancestryFeats](#module_PF2eHelper..pf2eActor+ancestryFeats) : <code>Array.&lt;Feat&gt;</code>
+            * [.backgroundSkillFeats](#module_PF2eHelper..pf2eActor+backgroundSkillFeats) : <code>Array.&lt;Feat&gt;</code>
+            * [.skillFeats](#module_PF2eHelper..pf2eActor+skillFeats) : <code>Array.&lt;Feat&gt;</code>
+            * [.generalFeats](#module_PF2eHelper..pf2eActor+generalFeats) : <code>Array.&lt;Feat&gt;</code>
+            * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>Array.&lt;AtrributeBoost&gt;</code>
+            * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>Array.&lt;Feat&gt;</code>
+            * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>Array.&lt;Feature&gt;</code>
+            * [.items](#module_PF2eHelper..pf2eActor+items) : <code>Array.&lt;Item&gt;</code>
+            * [.heldItems](#module_PF2eHelper..pf2eActor+heldItems) : <code>Array.&lt;Item&gt;</code>
+            * [.consumables](#module_PF2eHelper..pf2eActor+consumables) : <code>Array.&lt;Item&gt;</code>
+            * [.wornItems](#module_PF2eHelper..pf2eActor+wornItems) : <code>Array.&lt;Item&gt;</code>
+            * [.coins](#module_PF2eHelper..pf2eActor+coins) : <code>Coins</code>
             * [.totalBulk](#module_PF2eHelper..pf2eActor+totalBulk) : <code>number</code>
-            * [.gemsAndArtwork](#module_PF2eHelper..pf2eActor+gemsAndArtwork) : <code>array</code>
-            * [.details](#module_PF2eHelper..pf2eActor+details) : <code>Object</code>
-            * [.activities](#module_PF2eHelper..pf2eActor+activities) : <code>array</code>
+            * [.gemsAndArtwork](#module_PF2eHelper..pf2eActor+gemsAndArtwork) : <code>Array.&lt;Item&gt;</code>
+            * [.details](#module_PF2eHelper..pf2eActor+details) : <code>Details</code>
+            * [.activities](#module_PF2eHelper..pf2eActor+activities) : <code>Array.&lt;Action&gt;</code>
             * [.hasArcaneTradition](#module_PF2eHelper..pf2eActor+hasArcaneTradition) : <code>boolean</code>
             * [.hasOccultTradition](#module_PF2eHelper..pf2eActor+hasOccultTradition) : <code>boolean</code>
             * [.hasPrimalTradition](#module_PF2eHelper..pf2eActor+hasPrimalTradition) : <code>boolean</code>
             * [.hasDivineTradition](#module_PF2eHelper..pf2eActor+hasDivineTradition) : <code>boolean</code>
             * [.isPreparedCaster](#module_PF2eHelper..pf2eActor+isPreparedCaster) : <code>boolean</code>
             * [.isSpontaneousCaster](#module_PF2eHelper..pf2eActor+isSpontaneousCaster) : <code>boolean</code>
-            * [.spellCastingEntries](#module_PF2eHelper..pf2eActor+spellCastingEntries) : <code>array</code>
-            * [.spellProficiency](#module_PF2eHelper..pf2eActor+spellProficiency) : <code>Object</code>
+            * [.spellCastingEntries](#module_PF2eHelper..pf2eActor+spellCastingEntries) : <code>Array.&lt;Object&gt;</code>
+            * [.spellProficiency](#module_PF2eHelper..pf2eActor+spellProficiency) : <code>Array.&lt;Object&gt;</code>
             * [.highestSpellProficiency](#module_PF2eHelper..pf2eActor+highestSpellProficiency) : <code>Object</code>
             * [.spellSlots](#module_PF2eHelper..pf2eActor+spellSlots) : <code>array</code>
             * [.cantripRank](#module_PF2eHelper..pf2eActor+cantripRank) : <code>number</code>
@@ -100,12 +102,12 @@ PF2eHelper module
             * [.knownSpells](#module_PF2eHelper..pf2eActor+knownSpells) : <code>array</code>
             * [.knownFormulas](#module_PF2eHelper..pf2eActor+knownFormulas) : <code>array</code>
             * [.knownRituals](#module_PF2eHelper..pf2eActor+knownRituals) : <code>array</code>
-            * [._items(containerId, level)](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>array</code>
-            * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>Object</code>
-            * [.flatItems(itemList)](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>array</code>
+            * [._items([containerId], [level])](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>Array.&lt;Item&gt;</code>
+            * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>Item</code>
+            * [.flatItems([itemList])](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>Array.&lt;Item&gt;</code>
             * [._calculatePrice(price)](#module_PF2eHelper..pf2eActor+_calculatePrice) ⇒ <code>array</code>
-        * [~f2eActorPropertyError](#module_PF2eHelper..f2eActorPropertyError) ⇐ <code>Error</code>
-            * [new f2eActorPropertyError(moduleName, className, methodName, message)](#new_module_PF2eHelper..f2eActorPropertyError_new)
+        * [~pf2eActorPropertyError](#module_PF2eHelper..pf2eActorPropertyError) ⇐ <code>Error</code>
+            * [new pf2eActorPropertyError(moduleName, className, methodName, message)](#new_module_PF2eHelper..pf2eActorPropertyError_new)
         * [~pf2ePlayer](#module_PF2eHelper..pf2ePlayer) ⇐ <code>pf2eActor</code>
             * [new pf2ePlayer(game, actor)](#new_module_PF2eHelper..pf2ePlayer_new)
             * [.background](#module_PF2eHelper..pf2ePlayer+background) : <code>Object</code>
@@ -115,6 +117,28 @@ PF2eHelper module
             * [.ac](#module_PF2eHelper..pf2eNPC+ac) : <code>Object</code>
             * [.strikes](#module_PF2eHelper..pf2eNPC+strikes) : <code>array</code>
             * [.skills](#module_PF2eHelper..pf2eNPC+skills) : <code>Object</code>
+        * [~actorAncestry](#module_PF2eHelper..actorAncestry) : <code>Object</code>
+        * [~actorHeritage](#module_PF2eHelper..actorHeritage) : <code>Object</code>
+        * [~actorBackground](#module_PF2eHelper..actorBackground) : <code>Object</code>
+        * [~actorClass](#module_PF2eHelper..actorClass) : <code>Object</code>
+        * [~actorAttribute](#module_PF2eHelper..actorAttribute) : <code>Object</code>
+        * [~actorAttributes](#module_PF2eHelper..actorAttributes) : <code>Object</code>
+        * [~actorAC](#module_PF2eHelper..actorAC) : <code>Object</code>
+        * [~actorEquippedShield](#module_PF2eHelper..actorEquippedShield) : <code>Object</code>
+        * [~actorDefenseProficiency](#module_PF2eHelper..actorDefenseProficiency) : <code>Object</code>
+        * [~actorDefenseProficiencies](#module_PF2eHelper..actorDefenseProficiencies) : <code>Object</code>
+        * [~actorSavingThrow](#module_PF2eHelper..actorSavingThrow) : <code>Object</code>
+        * [~actorSavingThrows](#module_PF2eHelper..actorSavingThrows) : <code>Object</code>
+        * [~actorHP](#module_PF2eHelper..actorHP) : <code>Object</code>
+        * [~actorDying](#module_PF2eHelper..actorDying) : <code>Object</code>
+        * [~Heritage](#module_PF2eHelper..Heritage) : <code>Object</code>
+        * [~Feat](#module_PF2eHelper..Feat) : <code>Object</code>
+        * [~AtrributeBoost](#module_PF2eHelper..AtrributeBoost) : <code>Object</code>
+        * [~Feature](#module_PF2eHelper..Feature) : <code>Object</code>
+        * [~Item](#module_PF2eHelper..Item) : <code>Object</code>
+        * [~Coins](#module_PF2eHelper..Coins) : <code>Object</code>
+        * [~Details](#module_PF2eHelper..Details) : <code>Object</code>
+        * [~Action](#module_PF2eHelper..Action) : <code>Object</code>
 
 <a name="module_PF2eHelper.pf2eHelper"></a>
 
@@ -332,28 +356,33 @@ Return full size name
 ### PF2eHelper~pf2eActor
 pf2e actor abstraction base class
 
+This class provides a stable interface to the FoundryVTT actor object for use in
+your charactersheets.
+
 **Kind**: inner class of [<code>PF2eHelper</code>](#module_PF2eHelper)  
 
 * [~pf2eActor](#module_PF2eHelper..pf2eActor)
     * [new pf2eActor(game, actor)](#new_module_PF2eHelper..pf2eActor_new)
+    * [.spellcastingTraditions](#module_PF2eHelper..pf2eActor+spellcastingTraditions) : <code>Array.&lt;string&gt;</code>
+    * [.spellcastingTypes](#module_PF2eHelper..pf2eActor+spellcastingTypes) : <code>Array.&lt;string&gt;</code>
     * [.name](#module_PF2eHelper..pf2eActor+name) : <code>string</code>
     * [.ownerName](#module_PF2eHelper..pf2eActor+ownerName) : <code>string</code>
-    * [.traits](#module_PF2eHelper..pf2eActor+traits) : <code>array</code>
-    * [.ancestry](#module_PF2eHelper..pf2eActor+ancestry) : <code>string</code>
-    * [.heritage](#module_PF2eHelper..pf2eActor+heritage) : <code>string</code>
+    * [.traits](#module_PF2eHelper..pf2eActor+traits) : <code>Array.&lt;string&gt;</code>
+    * [.ancestry](#module_PF2eHelper..pf2eActor+ancestry) : <code>actorAncestry</code>
+    * [.heritage](#module_PF2eHelper..pf2eActor+heritage) : <code>actorHeritage</code>
     * [.size](#module_PF2eHelper..pf2eActor+size) : <code>string</code>
-    * [.background](#module_PF2eHelper..pf2eActor+background) : <code>Object</code>
-    * [.class](#module_PF2eHelper..pf2eActor+class) : <code>string</code>
+    * [.background](#module_PF2eHelper..pf2eActor+background) : <code>actorBackground</code>
+    * [.class](#module_PF2eHelper..pf2eActor+class) : <code>actorClass</code>
     * [.level](#module_PF2eHelper..pf2eActor+level) : <code>number</code> \| <code>string</code>
     * [.xp](#module_PF2eHelper..pf2eActor+xp) : <code>number</code> \| <code>string</code>
     * [.heroPoints](#module_PF2eHelper..pf2eActor+heroPoints) : <code>number</code>
-    * [.attributes](#module_PF2eHelper..pf2eActor+attributes) : <code>Object</code>
-    * [.ac](#module_PF2eHelper..pf2eActor+ac) : <code>Object</code>
+    * [.attributes](#module_PF2eHelper..pf2eActor+attributes) : <code>actorAttributes</code>
+    * [.ac](#module_PF2eHelper..pf2eActor+ac) : <code>actorAC</code>
     * [.hasShieldEquipped](#module_PF2eHelper..pf2eActor+hasShieldEquipped) : <code>boolean</code>
-    * [.equippedShield](#module_PF2eHelper..pf2eActor+equippedShield) : <code>Object</code>
-    * [.defenseProficiencies](#module_PF2eHelper..pf2eActor+defenseProficiencies) : <code>Object</code>
-    * [.savingThrows](#module_PF2eHelper..pf2eActor+savingThrows) : <code>Object</code>
-    * [.hp](#module_PF2eHelper..pf2eActor+hp) : <code>Object</code>
+    * [.equippedShield](#module_PF2eHelper..pf2eActor+equippedShield) : <code>actorEquippedShield</code>
+    * [.defenseProficiencies](#module_PF2eHelper..pf2eActor+defenseProficiencies) : <code>actorDefenseProficiencies</code>
+    * [.savingThrows](#module_PF2eHelper..pf2eActor+savingThrows) : <code>actorSavingThrows</code>
+    * [.hp](#module_PF2eHelper..pf2eActor+hp) : <code>actorHP</code>
     * [.dying](#module_PF2eHelper..pf2eActor+dying) : <code>Object</code>
     * [.wounded](#module_PF2eHelper..pf2eActor+wounded) : <code>Object</code>
     * [.immunities](#module_PF2eHelper..pf2eActor+immunities) : <code>string</code>
@@ -368,35 +397,35 @@ pf2e actor abstraction base class
     * [.equippedArmor](#module_PF2eHelper..pf2eActor+equippedArmor) : <code>Object</code>
     * [.baseSpeed](#module_PF2eHelper..pf2eActor+baseSpeed) : <code>string</code>
     * [.baseMovement](#module_PF2eHelper..pf2eActor+baseMovement) : <code>Object</code>
-    * [.movement](#module_PF2eHelper..pf2eActor+movement) : <code>array</code>
-    * [.strikes](#module_PF2eHelper..pf2eActor+strikes) : <code>array</code>
+    * [.movement](#module_PF2eHelper..pf2eActor+movement) : <code>Array.&lt;Object&gt;</code>
+    * [.strikes](#module_PF2eHelper..pf2eActor+strikes) : <code>Array.&lt;Object&gt;</code>
     * [.weaponProficiencies](#module_PF2eHelper..pf2eActor+weaponProficiencies) : <code>Object</code>
     * [.classDC](#module_PF2eHelper..pf2eActor+classDC) : <code>Object</code>
-    * [.ancestryAndHeritageAbilities](#module_PF2eHelper..pf2eActor+ancestryAndHeritageAbilities) : <code>array</code>
-    * [.ancestryFeats](#module_PF2eHelper..pf2eActor+ancestryFeats) : <code>array</code>
-    * [.backgroundSkillFeats](#module_PF2eHelper..pf2eActor+backgroundSkillFeats) : <code>array</code>
-    * [.skillFeats](#module_PF2eHelper..pf2eActor+skillFeats) : <code>array</code>
-    * [.generalFeats](#module_PF2eHelper..pf2eActor+generalFeats) : <code>array</code>
-    * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>array</code>
-    * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>array</code>
-    * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>array</code>
-    * [.items](#module_PF2eHelper..pf2eActor+items) : <code>array</code>
-    * [.heldItems](#module_PF2eHelper..pf2eActor+heldItems) : <code>array</code>
-    * [.consumables](#module_PF2eHelper..pf2eActor+consumables) : <code>array</code>
-    * [.wornItems](#module_PF2eHelper..pf2eActor+wornItems) : <code>array</code>
-    * [.coins](#module_PF2eHelper..pf2eActor+coins) : <code>Object</code>
+    * [.ancestryAndHeritageAbilities](#module_PF2eHelper..pf2eActor+ancestryAndHeritageAbilities) : <code>Array.&lt;Heritage&gt;</code>
+    * [.ancestryFeats](#module_PF2eHelper..pf2eActor+ancestryFeats) : <code>Array.&lt;Feat&gt;</code>
+    * [.backgroundSkillFeats](#module_PF2eHelper..pf2eActor+backgroundSkillFeats) : <code>Array.&lt;Feat&gt;</code>
+    * [.skillFeats](#module_PF2eHelper..pf2eActor+skillFeats) : <code>Array.&lt;Feat&gt;</code>
+    * [.generalFeats](#module_PF2eHelper..pf2eActor+generalFeats) : <code>Array.&lt;Feat&gt;</code>
+    * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>Array.&lt;AtrributeBoost&gt;</code>
+    * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>Array.&lt;Feat&gt;</code>
+    * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>Array.&lt;Feature&gt;</code>
+    * [.items](#module_PF2eHelper..pf2eActor+items) : <code>Array.&lt;Item&gt;</code>
+    * [.heldItems](#module_PF2eHelper..pf2eActor+heldItems) : <code>Array.&lt;Item&gt;</code>
+    * [.consumables](#module_PF2eHelper..pf2eActor+consumables) : <code>Array.&lt;Item&gt;</code>
+    * [.wornItems](#module_PF2eHelper..pf2eActor+wornItems) : <code>Array.&lt;Item&gt;</code>
+    * [.coins](#module_PF2eHelper..pf2eActor+coins) : <code>Coins</code>
     * [.totalBulk](#module_PF2eHelper..pf2eActor+totalBulk) : <code>number</code>
-    * [.gemsAndArtwork](#module_PF2eHelper..pf2eActor+gemsAndArtwork) : <code>array</code>
-    * [.details](#module_PF2eHelper..pf2eActor+details) : <code>Object</code>
-    * [.activities](#module_PF2eHelper..pf2eActor+activities) : <code>array</code>
+    * [.gemsAndArtwork](#module_PF2eHelper..pf2eActor+gemsAndArtwork) : <code>Array.&lt;Item&gt;</code>
+    * [.details](#module_PF2eHelper..pf2eActor+details) : <code>Details</code>
+    * [.activities](#module_PF2eHelper..pf2eActor+activities) : <code>Array.&lt;Action&gt;</code>
     * [.hasArcaneTradition](#module_PF2eHelper..pf2eActor+hasArcaneTradition) : <code>boolean</code>
     * [.hasOccultTradition](#module_PF2eHelper..pf2eActor+hasOccultTradition) : <code>boolean</code>
     * [.hasPrimalTradition](#module_PF2eHelper..pf2eActor+hasPrimalTradition) : <code>boolean</code>
     * [.hasDivineTradition](#module_PF2eHelper..pf2eActor+hasDivineTradition) : <code>boolean</code>
     * [.isPreparedCaster](#module_PF2eHelper..pf2eActor+isPreparedCaster) : <code>boolean</code>
     * [.isSpontaneousCaster](#module_PF2eHelper..pf2eActor+isSpontaneousCaster) : <code>boolean</code>
-    * [.spellCastingEntries](#module_PF2eHelper..pf2eActor+spellCastingEntries) : <code>array</code>
-    * [.spellProficiency](#module_PF2eHelper..pf2eActor+spellProficiency) : <code>Object</code>
+    * [.spellCastingEntries](#module_PF2eHelper..pf2eActor+spellCastingEntries) : <code>Array.&lt;Object&gt;</code>
+    * [.spellProficiency](#module_PF2eHelper..pf2eActor+spellProficiency) : <code>Array.&lt;Object&gt;</code>
     * [.highestSpellProficiency](#module_PF2eHelper..pf2eActor+highestSpellProficiency) : <code>Object</code>
     * [.spellSlots](#module_PF2eHelper..pf2eActor+spellSlots) : <code>array</code>
     * [.cantripRank](#module_PF2eHelper..pf2eActor+cantripRank) : <code>number</code>
@@ -406,9 +435,9 @@ pf2e actor abstraction base class
     * [.knownSpells](#module_PF2eHelper..pf2eActor+knownSpells) : <code>array</code>
     * [.knownFormulas](#module_PF2eHelper..pf2eActor+knownFormulas) : <code>array</code>
     * [.knownRituals](#module_PF2eHelper..pf2eActor+knownRituals) : <code>array</code>
-    * [._items(containerId, level)](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>array</code>
-    * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>Object</code>
-    * [.flatItems(itemList)](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>array</code>
+    * [._items([containerId], [level])](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>Array.&lt;Item&gt;</code>
+    * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>Item</code>
+    * [.flatItems([itemList])](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>Array.&lt;Item&gt;</code>
     * [._calculatePrice(price)](#module_PF2eHelper..pf2eActor+_calculatePrice) ⇒ <code>array</code>
 
 <a name="new_module_PF2eHelper..pf2eActor_new"></a>
@@ -420,118 +449,132 @@ pf2e actor abstraction base class
 | game | <code>Object</code> | The foundry VTT game object |
 | actor | <code>Object</code> | Foundry VTT actor object |
 
+<a name="module_PF2eHelper..pf2eActor+spellcastingTraditions"></a>
+
+#### pf2eActor.spellcastingTraditions : <code>Array.&lt;string&gt;</code>
+the list of spellcasting traditions
+
+**Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+**Access**: public  
+<a name="module_PF2eHelper..pf2eActor+spellcastingTypes"></a>
+
+#### pf2eActor.spellcastingTypes : <code>Array.&lt;string&gt;</code>
+the list of spellcatsing types
+
+**Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+**Access**: public  
 <a name="module_PF2eHelper..pf2eActor+name"></a>
 
 #### pf2eActor.name : <code>string</code>
-actor name
+Return the actor name
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+ownerName"></a>
 
 #### pf2eActor.ownerName : <code>string</code>
-actor owner name
+Return the Owner name of the actor
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+traits"></a>
 
-#### pf2eActor.traits : <code>array</code>
-actor traits
+#### pf2eActor.traits : <code>Array.&lt;string&gt;</code>
+Return the actor traits
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+ancestry"></a>
 
-#### pf2eActor.ancestry : <code>string</code>
-actor ancestry
+#### pf2eActor.ancestry : <code>actorAncestry</code>
+Return the actor ancestry information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+heritage"></a>
 
-#### pf2eActor.heritage : <code>string</code>
-actor heritage
+#### pf2eActor.heritage : <code>actorHeritage</code>
+Return the actor heritage information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+size"></a>
 
 #### pf2eActor.size : <code>string</code>
-actor (small) size
+Return the actor's (abbreviated) size
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+background"></a>
 
-#### pf2eActor.background : <code>Object</code>
-actor background
+#### pf2eActor.background : <code>actorBackground</code>
+Return the actor background information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+class"></a>
 
-#### pf2eActor.class : <code>string</code>
-actor class
+#### pf2eActor.class : <code>actorClass</code>
+Return the actor class information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+level"></a>
 
 #### pf2eActor.level : <code>number</code> \| <code>string</code>
-actor level
+Return the actor level
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+xp"></a>
 
 #### pf2eActor.xp : <code>number</code> \| <code>string</code>
-actor XPs
+Return the actor's XP count
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+heroPoints"></a>
 
 #### pf2eActor.heroPoints : <code>number</code>
-actor hero points
+Return the actor's hero point count
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+attributes"></a>
 
-#### pf2eActor.attributes : <code>Object</code>
-actor attributes
+#### pf2eActor.attributes : <code>actorAttributes</code>
+return the actor's attributes
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+ac"></a>
 
-#### pf2eActor.ac : <code>Object</code>
-actor ac
+#### pf2eActor.ac : <code>actorAC</code>
+Return the actor's AC information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+hasShieldEquipped"></a>
 
 #### pf2eActor.hasShieldEquipped : <code>boolean</code>
-actor has a shield equipped
+Return whether the actor has a shield equipped
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+equippedShield"></a>
 
-#### pf2eActor.equippedShield : <code>Object</code>
-actor equipped shield
+#### pf2eActor.equippedShield : <code>actorEquippedShield</code>
+Return the actor's equipped shield
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+defenseProficiencies"></a>
 
-#### pf2eActor.defenseProficiencies : <code>Object</code>
-actor defense proficiencies
+#### pf2eActor.defenseProficiencies : <code>actorDefenseProficiencies</code>
+Return the actor's defense proficiencies
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+savingThrows"></a>
 
-#### pf2eActor.savingThrows : <code>Object</code>
-actor saving throws
+#### pf2eActor.savingThrows : <code>actorSavingThrows</code>
+Return the actor's saving throws
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+hp"></a>
 
-#### pf2eActor.hp : <code>Object</code>
-actor HP
+#### pf2eActor.hp : <code>actorHP</code>
+Return actor's HP information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+dying"></a>
 
 #### pf2eActor.dying : <code>Object</code>
-actor dying
+Return the actor's dying information
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+wounded"></a>
@@ -614,13 +657,13 @@ actor base movement
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+movement"></a>
 
-#### pf2eActor.movement : <code>array</code>
+#### pf2eActor.movement : <code>Array.&lt;Object&gt;</code>
 actor list of movement
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+strikes"></a>
 
-#### pf2eActor.strikes : <code>array</code>
+#### pf2eActor.strikes : <code>Array.&lt;Object&gt;</code>
 actor strikes
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
@@ -638,79 +681,79 @@ actor class DC
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+ancestryAndHeritageAbilities"></a>
 
-#### pf2eActor.ancestryAndHeritageAbilities : <code>array</code>
+#### pf2eActor.ancestryAndHeritageAbilities : <code>Array.&lt;Heritage&gt;</code>
 actor ancestry and heritage abilities
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+ancestryFeats"></a>
 
-#### pf2eActor.ancestryFeats : <code>array</code>
+#### pf2eActor.ancestryFeats : <code>Array.&lt;Feat&gt;</code>
 actor ancestry feats
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+backgroundSkillFeats"></a>
 
-#### pf2eActor.backgroundSkillFeats : <code>array</code>
+#### pf2eActor.backgroundSkillFeats : <code>Array.&lt;Feat&gt;</code>
 actor background skill feats
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+skillFeats"></a>
 
-#### pf2eActor.skillFeats : <code>array</code>
+#### pf2eActor.skillFeats : <code>Array.&lt;Feat&gt;</code>
 actor skill feats
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+generalFeats"></a>
 
-#### pf2eActor.generalFeats : <code>array</code>
+#### pf2eActor.generalFeats : <code>Array.&lt;Feat&gt;</code>
 actor general feats
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+attributeBoosts"></a>
 
-#### pf2eActor.attributeBoosts : <code>array</code>
+#### pf2eActor.attributeBoosts : <code>Array.&lt;AtrributeBoost&gt;</code>
 actor attribute boosts
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+classFeats"></a>
 
-#### pf2eActor.classFeats : <code>array</code>
+#### pf2eActor.classFeats : <code>Array.&lt;Feat&gt;</code>
 actor class feats
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+classFeatures"></a>
 
-#### pf2eActor.classFeatures : <code>array</code>
+#### pf2eActor.classFeatures : <code>Array.&lt;Feature&gt;</code>
 actor class features
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+items"></a>
 
-#### pf2eActor.items : <code>array</code>
+#### pf2eActor.items : <code>Array.&lt;Item&gt;</code>
 all actor items
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+heldItems"></a>
 
-#### pf2eActor.heldItems : <code>array</code>
+#### pf2eActor.heldItems : <code>Array.&lt;Item&gt;</code>
 actor held items
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+consumables"></a>
 
-#### pf2eActor.consumables : <code>array</code>
+#### pf2eActor.consumables : <code>Array.&lt;Item&gt;</code>
 actor consumables
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+wornItems"></a>
 
-#### pf2eActor.wornItems : <code>array</code>
+#### pf2eActor.wornItems : <code>Array.&lt;Item&gt;</code>
 actor worn items
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+coins"></a>
 
-#### pf2eActor.coins : <code>Object</code>
+#### pf2eActor.coins : <code>Coins</code>
 actor coins
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
@@ -722,19 +765,19 @@ actor total bulk
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+gemsAndArtwork"></a>
 
-#### pf2eActor.gemsAndArtwork : <code>array</code>
+#### pf2eActor.gemsAndArtwork : <code>Array.&lt;Item&gt;</code>
 actor gems and artwork
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+details"></a>
 
-#### pf2eActor.details : <code>Object</code>
+#### pf2eActor.details : <code>Details</code>
 actor details
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+activities"></a>
 
-#### pf2eActor.activities : <code>array</code>
+#### pf2eActor.activities : <code>Array.&lt;Action&gt;</code>
 actor actions, free actions and reactions
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
@@ -776,13 +819,13 @@ actor is a spontaneous caster
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+spellCastingEntries"></a>
 
-#### pf2eActor.spellCastingEntries : <code>array</code>
+#### pf2eActor.spellCastingEntries : <code>Array.&lt;Object&gt;</code>
 actor spellcasting entries
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+spellProficiency"></a>
 
-#### pf2eActor.spellProficiency : <code>Object</code>
+#### pf2eActor.spellProficiency : <code>Array.&lt;Object&gt;</code>
 actor spell proficiency
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
@@ -842,19 +885,19 @@ actor known rituals
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+_items"></a>
 
-#### pf2eActor.\_items(containerId, level) ⇒ <code>array</code>
+#### pf2eActor.\_items([containerId], [level]) ⇒ <code>Array.&lt;Item&gt;</code>
 Enumerate actor items in a container
 
 **Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 
 | Param | Type | Default | Description |
 | --- | --- | --- | --- |
-| containerId | <code>null</code> \| <code>string</code> | <code></code> | the id of the container to get the items from (null for the root) |
-| level | <code>number</code> | <code>0</code> | a number indicating the level of depth the item is in |
+| [containerId] | <code>null</code> \| <code>string</code> | <code></code> | the id of the container to get the items from (null for the root) |
+| [level] | <code>number</code> | <code>0</code> | a number indicating the level of depth the item is in |
 
 <a name="module_PF2eHelper..pf2eActor+_rawItem"></a>
 
-#### pf2eActor.\_rawItem(item) ⇒ <code>Object</code>
+#### pf2eActor.\_rawItem(item) ⇒ <code>Item</code>
 parse an item into the requested format
 
 **Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
@@ -865,14 +908,14 @@ parse an item into the requested format
 
 <a name="module_PF2eHelper..pf2eActor+flatItems"></a>
 
-#### pf2eActor.flatItems(itemList) ⇒ <code>array</code>
+#### pf2eActor.flatItems([itemList]) ⇒ <code>Array.&lt;Item&gt;</code>
 return a flat list of items
 
 **Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| itemList | <code>array</code> | list of items to parse |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| [itemList] | <code>Array.&lt;Item&gt;</code> | <code>this.items</code> | list of items to parse |
 
 <a name="module_PF2eHelper..pf2eActor+_calculatePrice"></a>
 
@@ -886,16 +929,16 @@ Calculate the price based on the price object
 | --- | --- | --- |
 | price | <code>Object</code> | the price object |
 
-<a name="module_PF2eHelper..f2eActorPropertyError"></a>
+<a name="module_PF2eHelper..pf2eActorPropertyError"></a>
 
-### PF2eHelper~f2eActorPropertyError ⇐ <code>Error</code>
+### PF2eHelper~pf2eActorPropertyError ⇐ <code>Error</code>
 pf2e Actor Property Error
 
 **Kind**: inner class of [<code>PF2eHelper</code>](#module_PF2eHelper)  
 **Extends**: <code>Error</code>  
-<a name="new_module_PF2eHelper..f2eActorPropertyError_new"></a>
+<a name="new_module_PF2eHelper..pf2eActorPropertyError_new"></a>
 
-#### new f2eActorPropertyError(moduleName, className, methodName, message)
+#### new pf2eActorPropertyError(moduleName, className, methodName, message)
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -979,3 +1022,322 @@ actor strikes
 actor skills
 
 **Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper..pf2eNPC)  
+<a name="module_PF2eHelper..actorAncestry"></a>
+
+### PF2eHelper~actorAncestry : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| description | <code>string</code> | 
+
+<a name="module_PF2eHelper..actorHeritage"></a>
+
+### PF2eHelper~actorHeritage : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| description | <code>string</code> | 
+
+<a name="module_PF2eHelper..actorBackground"></a>
+
+### PF2eHelper~actorBackground : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| description | <code>string</code> | 
+
+<a name="module_PF2eHelper..actorClass"></a>
+
+### PF2eHelper~actorClass : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| description | <code>string</code> | 
+| subClass | <code>string</code> | 
+| id | <code>string</code> | 
+
+<a name="module_PF2eHelper..actorAttribute"></a>
+
+### PF2eHelper~actorAttribute : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| modifier | <code>number</code> | 
+| isPartialBoost | <code>boolean</code> | 
+
+<a name="module_PF2eHelper..actorAttributes"></a>
+
+### PF2eHelper~actorAttributes : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| str | <code>actorAttribute</code> | 
+| dex | <code>actorAttribute</code> | 
+| con | <code>actorAttribute</code> | 
+| int | <code>actorAttribute</code> | 
+| wis | <code>actorAttribute</code> | 
+| dex | <code>actorAttribute</code> | 
+
+<a name="module_PF2eHelper..actorAC"></a>
+
+### PF2eHelper~actorAC : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| statusModifier | <code>number</code> | 
+| attributeModifier | <code>number</code> | 
+| proficiencyModifier | <code>number</code> | 
+| itemModifier | <code>number</code> | 
+| modifier | <code>number</code> | 
+
+<a name="module_PF2eHelper..actorEquippedShield"></a>
+
+### PF2eHelper~actorEquippedShield : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| ac | <code>number</code> | 
+| hardness | <code>number</code> | 
+| hpMax | <code>number</code> | 
+| hpValue | <code>number</code> | 
+| bt | <code>number</code> | 
+
+<a name="module_PF2eHelper..actorDefenseProficiency"></a>
+
+### PF2eHelper~actorDefenseProficiency : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| rank | <code>number</code> | 
+
+<a name="module_PF2eHelper..actorDefenseProficiencies"></a>
+
+### PF2eHelper~actorDefenseProficiencies : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| unarmored | <code>actorDefenseProficiency</code> | 
+| light | <code>actorDefenseProficiency</code> | 
+| medium | <code>actorDefenseProficiency</code> | 
+| heavy | <code>actorDefenseProficiency</code> | 
+| 'light-barding' | <code>actorDefenseProficiency</code> | 
+| 'heavy-barding' | <code>actorDefenseProficiency</code> | 
+
+<a name="module_PF2eHelper..actorSavingThrow"></a>
+
+### PF2eHelper~actorSavingThrow : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| attributeModifier | <code>number</code> | 
+| proficiencyModifier | <code>number</code> | 
+| itemModifier | <code>number</code> | 
+| statusModifier | <code>number</code> | 
+| rank | <code>number</code> | 
+| modifier | <code>number</code> | 
+
+<a name="module_PF2eHelper..actorSavingThrows"></a>
+
+### PF2eHelper~actorSavingThrows : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| fortitude | <code>actorSavingThrow</code> | 
+| reflex | <code>actorSavingThrow</code> | 
+| will | <code>actorSavingThrow</code> | 
+
+<a name="module_PF2eHelper..actorHP"></a>
+
+### PF2eHelper~actorHP : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| max | <code>number</code> | 
+| value | <code>number</code> | 
+| temp | <code>number</code> | 
+
+<a name="module_PF2eHelper..actorDying"></a>
+
+### PF2eHelper~actorDying : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| max | <code>number</code> | 
+| value | <code>number</code> | 
+
+<a name="module_PF2eHelper..Heritage"></a>
+
+### PF2eHelper~Heritage : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| name | <code>string</code> | The heritage name |
+| displayName | <code>string</code> | the heritage display name |
+| description | <code>string</code> | the description of the heritage |
+
+<a name="module_PF2eHelper..Feat"></a>
+
+### PF2eHelper~Feat : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| description | <code>string</code> | the description of the feat |
+| level | <code>number</code> | the level of the feat |
+| name | <code>string</code> | the name of the feat |
+| prerequisites | <code>string</code> | the prerequisites of the feat |
+| traits | <code>Array.&lt;string&gt;</code> | the traits of the feat |
+
+<a name="module_PF2eHelper..AtrributeBoost"></a>
+
+### PF2eHelper~AtrributeBoost : <code>Object</code>
+an attribute boost
+
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| level | <code>number</code> | the level for the applied boost |
+| ability | <code>&#x27;str&#x27;</code> \| <code>&#x27;dex&#x27;</code> \| <code>&#x27;con&#x27;</code> \| <code>&#x27;int&#x27;</code> \| <code>&#x27;wis&#x27;</code> \| <code>&#x27;cha&#x27;</code> | the shortname of the ability boost |
+
+<a name="module_PF2eHelper..Feature"></a>
+
+### PF2eHelper~Feature : <code>Object</code>
+a class feature
+
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| level | <code>number</code> | the level for the feature |
+| name | <code>string</code> | the name of the feature |
+| traits | <code>Array.&lt;string&gt;</code> | teh traits of the feature |
+| frequency | <code>string</code> | the frequency a feature can be used |
+| description | <code>string</code> | the description of the feature |
+
+<a name="module_PF2eHelper..Item"></a>
+
+### PF2eHelper~Item : <code>Object</code>
+an inventory item
+
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| containerLevel | <code>number</code> | the level of the container the item is in |
+| name | <code>string</code> | the name of the item |
+| displayName | <code>string</code> | the display name of th eitem entry |
+| quantity | <code>number</code> | the number of this item in the inventory |
+| isMagical | <code>boolean</code> | is the item magical? |
+| isInvested | <code>boolean</code> | is the item invested? |
+| bulk | <code>number</code> | the bulk value of the item |
+| type | <code>&#x27;armor&#x27;</code> \| <code>&#x27;weapon&#x27;</code> \| <code>&#x27;treasure&#x27;</code> \| <code>&#x27;equipment&#x27;</code> \| <code>&#x27;backpack&#x27;</code> | the type of the item |
+| stackGroup | <code>string</code> | don't know |
+| carryType | <code>&#x27;worn&#x27;</code> \| <code>&#x27;stowed&#x27;</code> | how is the item carried |
+| level | <code>number</code> | the level of the item |
+| price | <code>Array.&lt;string&gt;</code> | the price of the item |
+| traits | <code>Array.&lt;string&gt;</code> | the triats of the item |
+| description | <code>string</code> | the description of the item |
+| items | <code>Array.&lt;Item&gt;</code> | The items within the container |
+| containerId | <code>string</code> | the id of the container the item is in |
+
+<a name="module_PF2eHelper..Coins"></a>
+
+### PF2eHelper~Coins : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| cp | <code>number</code> | Copper pieces |
+| sp | <code>number</code> | Silver pieces |
+| gp | <code>number</code> | Gold pieces |
+| pp | <code>number</code> | Platinum pieces |
+
+<a name="module_PF2eHelper..Details"></a>
+
+### PF2eHelper~Details : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| ethnicity | <code>string</code> | 
+| nationality | <code>string</code> | 
+| age | <code>string</code> | 
+| gender | <code>string</code> | 
+| height | <code>string</code> | 
+| weight | <code>string</code> | 
+| deity | <code>string</code> | 
+| biography | <code>Object</code> | 
+| biography.appearance | <code>string</code> | 
+| biography.attitude | <code>string</code> | 
+| biography.edicts | <code>string</code> | 
+| biography.anathema | <code>string</code> | 
+| biography.dislikes | <code>string</code> | 
+| biography.likes | <code>string</code> | 
+| biography.catchphrases | <code>string</code> | 
+| biography.campaignNotes | <code>string</code> | 
+| biography.allies | <code>string</code> | 
+| biography.enemies | <code>string</code> | 
+| biography.organizations | <code>string</code> | 
+
+<a name="module_PF2eHelper..Action"></a>
+
+### PF2eHelper~Action : <code>Object</code>
+**Kind**: inner typedef of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| name | <code>string</code> | 
+| traits | <code>Array.&lt;string&gt;</code> | 
+| reference | <code>string</code> | 
+| frequency | <code>string</code> | 
+| type | <code>string</code> | 
+| description | <code>string</code> | 
+| actionCount | <code>number</code> | 
+| category | <code>string</code> | 
+| glyph | <code>string</code> | 
+
