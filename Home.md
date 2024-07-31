@@ -1,6 +1,8 @@
 Welcome to the actor-export module for [Foundry Virtual Tabletop (FVTT)](https://foundryvtt.com/)! In this wiki you will find detailed information on how to use the module and how to create your own Providers.
 
-Join the actor-export [Channel](https://discord.gg/6U89NQrtyS) on Discord.
+Join the [actor-export room](https://matrix.to/#/#actor-export-general:matrix.elaba.net), [actor-export D&D 5e room](https://matrix.to/#/#actor-export-dnd5e:matrix.elaba.net) or [actor-export Pathfinder 2e room](https://matrix.to/#/#actor-export-pf2e:matrix.elaba.net) on Matrix.
+
+Join the [actor-export Channel](https://discord.gg/6U89NQrtyS) on Discord.
 
 [Installation Guide](./Installation-Guide)
 
