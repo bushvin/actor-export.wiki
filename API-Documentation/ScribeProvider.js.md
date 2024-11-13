@@ -60,6 +60,7 @@ ScribeProvider module
             * [.hpImmunityWeaknessResistance()](#module_ScribeProvider..scribeCreature+hpImmunityWeaknessResistance) ⇒ <code>array</code>
             * [.defensiveActivities()](#module_ScribeProvider..scribeCreature+defensiveActivities) ⇒ <code>array</code>
             * [.offensiveActivities()](#module_ScribeProvider..scribeCreature+offensiveActivities) ⇒ <code>array</code>
+            * [.otherActivities()](#module_ScribeProvider..scribeCreature+otherActivities) ⇒ <code>array</code>
             * [.movement()](#module_ScribeProvider..scribeCreature+movement) ⇒ <code>array</code>
             * [.melee()](#module_ScribeProvider..scribeCreature+melee) ⇒ <code>array</code>
             * [.ranged()](#module_ScribeProvider..scribeCreature+ranged) ⇒ <code>array</code>
@@ -469,6 +470,7 @@ scribe Creature wrapper
     * [.hpImmunityWeaknessResistance()](#module_ScribeProvider..scribeCreature+hpImmunityWeaknessResistance) ⇒ <code>array</code>
     * [.defensiveActivities()](#module_ScribeProvider..scribeCreature+defensiveActivities) ⇒ <code>array</code>
     * [.offensiveActivities()](#module_ScribeProvider..scribeCreature+offensiveActivities) ⇒ <code>array</code>
+    * [.otherActivities()](#module_ScribeProvider..scribeCreature+otherActivities) ⇒ <code>array</code>
     * [.movement()](#module_ScribeProvider..scribeCreature+movement) ⇒ <code>array</code>
     * [.melee()](#module_ScribeProvider..scribeCreature+melee) ⇒ <code>array</code>
     * [.ranged()](#module_ScribeProvider..scribeCreature+ranged) ⇒ <code>array</code>
@@ -536,6 +538,12 @@ Generate defensive activities for the creature
 
 #### scribeCreature.offensiveActivities() ⇒ <code>array</code>
 Generate offensive activities for the creature
+
+**Kind**: instance method of [<code>scribeCreature</code>](#module_ScribeProvider..scribeCreature)  
+<a name="module_ScribeProvider..scribeCreature+otherActivities"></a>
+
+#### scribeCreature.otherActivities() ⇒ <code>array</code>
+Generate other activities for the creature
 
 **Kind**: instance method of [<code>scribeCreature</code>](#module_ScribeProvider..scribeCreature)  
 <a name="module_ScribeProvider..scribeCreature+movement"></a>
