@@ -20,6 +20,7 @@ Black Book Éditions Feuilles de personnage en français | pf2e (5.9.0+) | La tr
 [Paizo's PF2e Remaster Character sheets](./pf2e-remaster-paizo) | pf2e (5.9.0+) | The official Paizo PF2e Remastered Character Sheets | pdf | [bushvin](https://github.com/bushvin)
 PF2e Scribe Generator | pf2e (5.9.0+) | A set of templates to generate scribe.pf2.tools markdown | scribe.pf2.tools | [bushvin](https://github.com/bushvin)
 Paizo's Pathfinder Roleplaying Game Character Sheets | pf1 (10.0+) | The official Paizo Pathfinder Roleplaying Game Character Sheets | pdf | [bushvin](https://github.com/bushvin)
+Paizo's Starfinder 2e Playtest Character sheets | pf2e (6.5.0+) | The official Paizo Starfinder 2e Playtest Character Sheets. This character sheet is subject to change as the game rules evolve. | pdf | [bushvin](https://github.com/bushvin)
 
 ## Development Guides
 

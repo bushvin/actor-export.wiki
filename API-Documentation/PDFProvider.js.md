@@ -158,6 +158,16 @@ Embed a Text Box to the given PDF Object
 | textBoxData.height | <code>number</code> | the height of the textbox |
 | textBoxData.text | <code>string</code> | the text to be printer |
 | textBoxData.options | <code>Object</code> | the options for the text to be printed |
+| textBoxData.options.lineHeight | <code>Number</code> | textbox line height |
+| textBoxData.options.overflow | <code>Boolean</code> | allow textbox to overflow the boundaries |
+| textBoxData.options.overrideFont | <code>Boolean</code> | allow the font to be overridden by the override font |
+| textBoxData.options.prefix | <code>String</code> | A prefix to be added before the text |
+| textBoxData.options.size | <code>Number</code> | size of the font |
+| textBoxData.options.sizeParser | <code>function</code> | provide a function to calculate fontsize based on the result of the Promised text value |
+| textBoxData.options.suffix | <code>function</code> | A suffix to be added to the text |
+| textBoxData.options.color | <code>function</code> | hexadecimal color for the text |
+| textBoxData.options.width | <code>function</code> | maximum width of the textbox |
+| textBoxData.options.height | <code>function</code> | maximum height of the textbox |
 
 <a name="module_PDFProvider.pdfProvider+field"></a>
 

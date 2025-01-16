@@ -8,6 +8,15 @@ PF2eHelper module. Provides a couple of classes to easily manage your PF2e chara
 
 * [PF2eHelper](#module_PF2eHelper)
     * _static_
+        * [.pf2ePlayer](#module_PF2eHelper.pf2ePlayer) ⇐ <code>pf2eActor</code>
+            * [new exports.pf2ePlayer(game, actor)](#new_module_PF2eHelper.pf2ePlayer_new)
+            * [.background](#module_PF2eHelper.pf2ePlayer+background) : <code>Object</code>
+            * [.knownFormulas](#module_PF2eHelper.pf2ePlayer+knownFormulas) : <code>array</code>
+        * [.pf2eNPC](#module_PF2eHelper.pf2eNPC) ⇐ <code>pf2eActor</code>
+            * [new exports.pf2eNPC(game, actor)](#new_module_PF2eHelper.pf2eNPC_new)
+            * [.ac](#module_PF2eHelper.pf2eNPC+ac) : <code>Object</code>
+            * [.strikes](#module_PF2eHelper.pf2eNPC+strikes) : <code>array</code>
+            * [.skills](#module_PF2eHelper.pf2eNPC+skills) : <code>Object</code>
         * [.pf2eHelper](#module_PF2eHelper.pf2eHelper) ⇐ <code>genericHelper</code>
             * _instance_
                 * [.pdfActionIconsGlyphs](#module_PF2eHelper.pf2eHelper+pdfActionIconsGlyphs)
@@ -65,6 +74,7 @@ PF2eHelper module. Provides a couple of classes to easily manage your PF2e chara
             * [.baseSpeed](#module_PF2eHelper..pf2eActor+baseSpeed) : <code>string</code>
             * [.baseMovement](#module_PF2eHelper..pf2eActor+baseMovement) : <code>Object</code>
             * [.movement](#module_PF2eHelper..pf2eActor+movement) : <code>Array.&lt;Object&gt;</code>
+            * [.sneakAttackDamage](#module_PF2eHelper..pf2eActor+sneakAttackDamage) : <code>String</code>
             * [.strikes](#module_PF2eHelper..pf2eActor+strikes) : <code>Array.&lt;Object&gt;</code>
             * [.weaponProficiencies](#module_PF2eHelper..pf2eActor+weaponProficiencies) : <code>Object</code>
             * [.classDC](#module_PF2eHelper..pf2eActor+classDC) : <code>Object</code>
@@ -74,6 +84,7 @@ PF2eHelper module. Provides a couple of classes to easily manage your PF2e chara
             * [.skillFeats](#module_PF2eHelper..pf2eActor+skillFeats) : <code>Array.&lt;Feat&gt;</code>
             * [.generalFeats](#module_PF2eHelper..pf2eActor+generalFeats) : <code>Array.&lt;Feat&gt;</code>
             * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>Array.&lt;AtrributeBoost&gt;</code>
+            * [.bonusFeats](#module_PF2eHelper..pf2eActor+bonusFeats) : <code>Array.&lt;Feat&gt;</code>
             * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>Array.&lt;Feat&gt;</code>
             * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>Array.&lt;Feature&gt;</code>
             * [.items](#module_PF2eHelper..pf2eActor+items) : <code>Array.&lt;Item&gt;</code>
@@ -102,21 +113,13 @@ PF2eHelper module. Provides a couple of classes to easily manage your PF2e chara
             * [.knownSpells](#module_PF2eHelper..pf2eActor+knownSpells) : <code>array</code>
             * [.knownFormulas](#module_PF2eHelper..pf2eActor+knownFormulas) : <code>array</code>
             * [.knownRituals](#module_PF2eHelper..pf2eActor+knownRituals) : <code>array</code>
+            * [._strike(rawStrike)](#module_PF2eHelper..pf2eActor+_strike) ⇒ <code>Object</code>
             * [._items([containerId], [level])](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>Array.&lt;Item&gt;</code>
             * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>Item</code>
             * [.flatItems([itemList])](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>Array.&lt;Item&gt;</code>
             * [._calculatePrice(price)](#module_PF2eHelper..pf2eActor+_calculatePrice) ⇒ <code>array</code>
         * [~pf2eActorPropertyError](#module_PF2eHelper..pf2eActorPropertyError) ⇐ <code>Error</code>
             * [new pf2eActorPropertyError(moduleName, className, methodName, message)](#new_module_PF2eHelper..pf2eActorPropertyError_new)
-        * [~pf2ePlayer](#module_PF2eHelper..pf2ePlayer) ⇐ <code>pf2eActor</code>
-            * [new pf2ePlayer(game, actor)](#new_module_PF2eHelper..pf2ePlayer_new)
-            * [.background](#module_PF2eHelper..pf2ePlayer+background) : <code>Object</code>
-            * [.knownFormulas](#module_PF2eHelper..pf2ePlayer+knownFormulas) : <code>array</code>
-        * [~pf2eNPC](#module_PF2eHelper..pf2eNPC) ⇐ <code>pf2eActor</code>
-            * [new pf2eNPC(game, actor)](#new_module_PF2eHelper..pf2eNPC_new)
-            * [.ac](#module_PF2eHelper..pf2eNPC+ac) : <code>Object</code>
-            * [.strikes](#module_PF2eHelper..pf2eNPC+strikes) : <code>array</code>
-            * [.skills](#module_PF2eHelper..pf2eNPC+skills) : <code>Object</code>
         * [~actorAncestry](#module_PF2eHelper..actorAncestry) : <code>Object</code>
         * [~actorHeritage](#module_PF2eHelper..actorHeritage) : <code>Object</code>
         * [~actorBackground](#module_PF2eHelper..actorBackground) : <code>Object</code>
@@ -140,6 +143,81 @@ PF2eHelper module. Provides a couple of classes to easily manage your PF2e chara
         * [~Details](#module_PF2eHelper..Details) : <code>Object</code>
         * [~Action](#module_PF2eHelper..Action) : <code>Object</code>
 
+<a name="module_PF2eHelper.pf2ePlayer"></a>
+
+### PF2eHelper.pf2ePlayer ⇐ <code>pf2eActor</code>
+pf2e player character class
+
+**Kind**: static class of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Extends**: <code>pf2eActor</code>  
+
+* [.pf2ePlayer](#module_PF2eHelper.pf2ePlayer) ⇐ <code>pf2eActor</code>
+    * [new exports.pf2ePlayer(game, actor)](#new_module_PF2eHelper.pf2ePlayer_new)
+    * [.background](#module_PF2eHelper.pf2ePlayer+background) : <code>Object</code>
+    * [.knownFormulas](#module_PF2eHelper.pf2ePlayer+knownFormulas) : <code>array</code>
+
+<a name="new_module_PF2eHelper.pf2ePlayer_new"></a>
+
+#### new exports.pf2ePlayer(game, actor)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| game | <code>Object</code> | the Foundry VTT game object |
+| actor | <code>Object</code> | the Foundry VTT actor object |
+
+<a name="module_PF2eHelper.pf2ePlayer+background"></a>
+
+#### pf2ePlayer.background : <code>Object</code>
+actor background
+
+**Kind**: instance property of [<code>pf2ePlayer</code>](#module_PF2eHelper.pf2ePlayer)  
+<a name="module_PF2eHelper.pf2ePlayer+knownFormulas"></a>
+
+#### pf2ePlayer.knownFormulas : <code>array</code>
+actor know formulas
+
+**Kind**: instance property of [<code>pf2ePlayer</code>](#module_PF2eHelper.pf2ePlayer)  
+<a name="module_PF2eHelper.pf2eNPC"></a>
+
+### PF2eHelper.pf2eNPC ⇐ <code>pf2eActor</code>
+pf2e player NPC class
+
+**Kind**: static class of [<code>PF2eHelper</code>](#module_PF2eHelper)  
+**Extends**: <code>pf2eActor</code>  
+
+* [.pf2eNPC](#module_PF2eHelper.pf2eNPC) ⇐ <code>pf2eActor</code>
+    * [new exports.pf2eNPC(game, actor)](#new_module_PF2eHelper.pf2eNPC_new)
+    * [.ac](#module_PF2eHelper.pf2eNPC+ac) : <code>Object</code>
+    * [.strikes](#module_PF2eHelper.pf2eNPC+strikes) : <code>array</code>
+    * [.skills](#module_PF2eHelper.pf2eNPC+skills) : <code>Object</code>
+
+<a name="new_module_PF2eHelper.pf2eNPC_new"></a>
+
+#### new exports.pf2eNPC(game, actor)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| game | <code>Object</code> | the Foundry VTT game object |
+| actor | <code>Object</code> | the Foundry VTT actor object |
+
+<a name="module_PF2eHelper.pf2eNPC+ac"></a>
+
+#### pf2eNPC.ac : <code>Object</code>
+actor ac
+
+**Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper.pf2eNPC)  
+<a name="module_PF2eHelper.pf2eNPC+strikes"></a>
+
+#### pf2eNPC.strikes : <code>array</code>
+actor strikes
+
+**Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper.pf2eNPC)  
+<a name="module_PF2eHelper.pf2eNPC+skills"></a>
+
+#### pf2eNPC.skills : <code>Object</code>
+actor skills
+
+**Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper.pf2eNPC)  
 <a name="module_PF2eHelper.pf2eHelper"></a>
 
 ### PF2eHelper.pf2eHelper ⇐ <code>genericHelper</code>
@@ -398,6 +476,7 @@ your charactersheets.
     * [.baseSpeed](#module_PF2eHelper..pf2eActor+baseSpeed) : <code>string</code>
     * [.baseMovement](#module_PF2eHelper..pf2eActor+baseMovement) : <code>Object</code>
     * [.movement](#module_PF2eHelper..pf2eActor+movement) : <code>Array.&lt;Object&gt;</code>
+    * [.sneakAttackDamage](#module_PF2eHelper..pf2eActor+sneakAttackDamage) : <code>String</code>
     * [.strikes](#module_PF2eHelper..pf2eActor+strikes) : <code>Array.&lt;Object&gt;</code>
     * [.weaponProficiencies](#module_PF2eHelper..pf2eActor+weaponProficiencies) : <code>Object</code>
     * [.classDC](#module_PF2eHelper..pf2eActor+classDC) : <code>Object</code>
@@ -407,6 +486,7 @@ your charactersheets.
     * [.skillFeats](#module_PF2eHelper..pf2eActor+skillFeats) : <code>Array.&lt;Feat&gt;</code>
     * [.generalFeats](#module_PF2eHelper..pf2eActor+generalFeats) : <code>Array.&lt;Feat&gt;</code>
     * [.attributeBoosts](#module_PF2eHelper..pf2eActor+attributeBoosts) : <code>Array.&lt;AtrributeBoost&gt;</code>
+    * [.bonusFeats](#module_PF2eHelper..pf2eActor+bonusFeats) : <code>Array.&lt;Feat&gt;</code>
     * [.classFeats](#module_PF2eHelper..pf2eActor+classFeats) : <code>Array.&lt;Feat&gt;</code>
     * [.classFeatures](#module_PF2eHelper..pf2eActor+classFeatures) : <code>Array.&lt;Feature&gt;</code>
     * [.items](#module_PF2eHelper..pf2eActor+items) : <code>Array.&lt;Item&gt;</code>
@@ -435,6 +515,7 @@ your charactersheets.
     * [.knownSpells](#module_PF2eHelper..pf2eActor+knownSpells) : <code>array</code>
     * [.knownFormulas](#module_PF2eHelper..pf2eActor+knownFormulas) : <code>array</code>
     * [.knownRituals](#module_PF2eHelper..pf2eActor+knownRituals) : <code>array</code>
+    * [._strike(rawStrike)](#module_PF2eHelper..pf2eActor+_strike) ⇒ <code>Object</code>
     * [._items([containerId], [level])](#module_PF2eHelper..pf2eActor+_items) ⇒ <code>Array.&lt;Item&gt;</code>
     * [._rawItem(item)](#module_PF2eHelper..pf2eActor+_rawItem) ⇒ <code>Item</code>
     * [.flatItems([itemList])](#module_PF2eHelper..pf2eActor+flatItems) ⇒ <code>Array.&lt;Item&gt;</code>
@@ -661,6 +742,12 @@ actor base movement
 actor list of movement
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+<a name="module_PF2eHelper..pf2eActor+sneakAttackDamage"></a>
+
+#### pf2eActor.sneakAttackDamage : <code>String</code>
+actor Sneak Attack Damage
+
+**Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+strikes"></a>
 
 #### pf2eActor.strikes : <code>Array.&lt;Object&gt;</code>
@@ -713,6 +800,12 @@ actor general feats
 
 #### pf2eActor.attributeBoosts : <code>Array.&lt;AtrributeBoost&gt;</code>
 actor attribute boosts
+
+**Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+<a name="module_PF2eHelper..pf2eActor+bonusFeats"></a>
+
+#### pf2eActor.bonusFeats : <code>Array.&lt;Feat&gt;</code>
+actor bonus feats
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
 <a name="module_PF2eHelper..pf2eActor+classFeats"></a>
@@ -883,6 +976,18 @@ actor know formulas
 actor known rituals
 
 **Kind**: instance property of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+<a name="module_PF2eHelper..pf2eActor+_strike"></a>
+
+#### pf2eActor.\_strike(rawStrike) ⇒ <code>Object</code>
+Return a single strike with all calculated information
+
+**Kind**: instance method of [<code>pf2eActor</code>](#module_PF2eHelper..pf2eActor)  
+**Returns**: <code>Object</code> - formatted strike  
+
+| Param | Type |
+| --- | --- |
+| rawStrike | <code>Object</code> | 
+
 <a name="module_PF2eHelper..pf2eActor+_items"></a>
 
 #### pf2eActor.\_items([containerId], [level]) ⇒ <code>Array.&lt;Item&gt;</code>
@@ -947,81 +1052,6 @@ pf2e Actor Property Error
 | methodName | <code>string</code> | the name of the method the error has occurred in |
 | message | <code>string</code> | the error message |
 
-<a name="module_PF2eHelper..pf2ePlayer"></a>
-
-### PF2eHelper~pf2ePlayer ⇐ <code>pf2eActor</code>
-pf2e player character class
-
-**Kind**: inner class of [<code>PF2eHelper</code>](#module_PF2eHelper)  
-**Extends**: <code>pf2eActor</code>  
-
-* [~pf2ePlayer](#module_PF2eHelper..pf2ePlayer) ⇐ <code>pf2eActor</code>
-    * [new pf2ePlayer(game, actor)](#new_module_PF2eHelper..pf2ePlayer_new)
-    * [.background](#module_PF2eHelper..pf2ePlayer+background) : <code>Object</code>
-    * [.knownFormulas](#module_PF2eHelper..pf2ePlayer+knownFormulas) : <code>array</code>
-
-<a name="new_module_PF2eHelper..pf2ePlayer_new"></a>
-
-#### new pf2ePlayer(game, actor)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| game | <code>Object</code> | the Foundry VTT game object |
-| actor | <code>Object</code> | the Foundry VTT actor object |
-
-<a name="module_PF2eHelper..pf2ePlayer+background"></a>
-
-#### pf2ePlayer.background : <code>Object</code>
-actor background
-
-**Kind**: instance property of [<code>pf2ePlayer</code>](#module_PF2eHelper..pf2ePlayer)  
-<a name="module_PF2eHelper..pf2ePlayer+knownFormulas"></a>
-
-#### pf2ePlayer.knownFormulas : <code>array</code>
-actor know formulas
-
-**Kind**: instance property of [<code>pf2ePlayer</code>](#module_PF2eHelper..pf2ePlayer)  
-<a name="module_PF2eHelper..pf2eNPC"></a>
-
-### PF2eHelper~pf2eNPC ⇐ <code>pf2eActor</code>
-pf2e player NPC class
-
-**Kind**: inner class of [<code>PF2eHelper</code>](#module_PF2eHelper)  
-**Extends**: <code>pf2eActor</code>  
-
-* [~pf2eNPC](#module_PF2eHelper..pf2eNPC) ⇐ <code>pf2eActor</code>
-    * [new pf2eNPC(game, actor)](#new_module_PF2eHelper..pf2eNPC_new)
-    * [.ac](#module_PF2eHelper..pf2eNPC+ac) : <code>Object</code>
-    * [.strikes](#module_PF2eHelper..pf2eNPC+strikes) : <code>array</code>
-    * [.skills](#module_PF2eHelper..pf2eNPC+skills) : <code>Object</code>
-
-<a name="new_module_PF2eHelper..pf2eNPC_new"></a>
-
-#### new pf2eNPC(game, actor)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| game | <code>Object</code> | the Foundry VTT game object |
-| actor | <code>Object</code> | the Foundry VTT actor object |
-
-<a name="module_PF2eHelper..pf2eNPC+ac"></a>
-
-#### pf2eNPC.ac : <code>Object</code>
-actor ac
-
-**Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper..pf2eNPC)  
-<a name="module_PF2eHelper..pf2eNPC+strikes"></a>
-
-#### pf2eNPC.strikes : <code>array</code>
-actor strikes
-
-**Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper..pf2eNPC)  
-<a name="module_PF2eHelper..pf2eNPC+skills"></a>
-
-#### pf2eNPC.skills : <code>Object</code>
-actor skills
-
-**Kind**: instance property of [<code>pf2eNPC</code>](#module_PF2eHelper..pf2eNPC)  
 <a name="module_PF2eHelper..actorAncestry"></a>
 
 ### PF2eHelper~actorAncestry : <code>Object</code>
